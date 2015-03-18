@@ -10,7 +10,7 @@ This plugin is manages the creation of AGM related modules, such as respawning a
 ### Parameters:
 Revive time - determines how long players will have to live after going unconscious.
 ### Functions:
-    ================================================================================
+    ==============================================================================
     NAME: BRM_AGM_fnc_AGM_RevivePlayer
     AUTHOR(s): Nife
     DESCRIPTION: Revives a unit's AGM parameters.
@@ -19,7 +19,7 @@ Revive time - determines how long players will have to live after going unconsci
     USAGE:
     [player] spawn BRM_AGM_fnc_AGM_RevivePlayer;
     RETURNS: Nothing.
-    ================================================================================
+    ==============================================================================
 ### Settings:
 	// Non-medic units can use epinephrine and blood bags.
 	agm_settings_AllowNonmedics = true;
