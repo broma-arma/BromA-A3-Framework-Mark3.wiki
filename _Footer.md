@@ -1,1 +1,1 @@
-Maintained by [BromA](bro.ma) - ArmA for the refined autist.
+Maintained by [BromA](http://bro.ma) - ArmA for the refined autist.
