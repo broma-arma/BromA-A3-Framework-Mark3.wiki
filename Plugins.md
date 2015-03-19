@@ -1,8 +1,33 @@
 # Framework Plugins
 Plugins are the backbone of the Framework, determining what features are added into the mission and how they are configured - and as such they behave in a fundamentally modular manner, configured to not only work out of the box with the rest of the Framework, but also simple to be disabled and removed should the mission maker call for it.
 
-## TABLE OF CONTENTS
-* AGM Compatibility
+## LIST OF PLUGINS
+* [AGM Compatibility](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#agm-compatibility)
+* [AO Limiting](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#ao-limit)
+* [Block third-person](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#block-third-person)
+* [CH View Distance](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#ch-view-distance)
+* [Chairs](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#chairs-plugin)
+* [Commander Lock](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#commander-lock)
+* [CSSA3 Spectator Script](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#cssa3-spectator-script)
+* [F3's Casualty Cap](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#f3s-casualties-cap)
+* [F3's Body Removal](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#f3s-body-removal)
+* [Friendly Fire warning](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#friendly-fire-warning)
+* [Headless Client manager](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#headless-client-manager)
+* [JIP Teleporting](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#jip-teleport)
+* [Loading Screen](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#loading-screen)
+* [Map Cover](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#map-cover)
+* [Mission maker tools](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#mission-maker-tools)
+* [Prevent Reslot](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#prevent-reslot)
+* [Respawn System](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#respawn-system)
+* [Setup Zone](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#setup-zone)
+* [Spawn Protection](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#spawn-protection)
+* [Synchronize Status](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#sync-status)
+* [Team Roster](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#team-roster)
+* [TFAR Compatibility](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#tfar-compatibility)
+* [Time Acceleration](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#time-acceleration)
+* [Time Limit](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#time-limit)
+
+***
 
 ## AGM Compatibility
 
