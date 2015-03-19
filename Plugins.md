@@ -1,7 +1,8 @@
 # Framework Plugins
 Plugins are the backbone of the Framework, determining what features are added into the mission and how they are configured - and as such they behave in a fundamentally modular manner, configured to not only work out of the box with the rest of the Framework, but also simple to be disabled and removed should the mission maker call for it.
 
-Here you have the common Plugins, included by default:
+## TABLE OF CONTENTS
+* AGM Compatibility
 
 ## AGM Compatibility
 
@@ -240,3 +241,60 @@ If players will be able to respawn at all.
 		["Nife",2"] call BRM_RespawnSystem_callRespawn;    
 		[4] call BRM_RespawnSystem_callRespawn;    
 	RETURNS: Nothing.
+
+## Setup Zone
+### Description:
+Creates a perimeter around the players in TvT missions in which they cannot leave, removed only upon a certain time limit is reached or if the Commander Lock plugin is enabled, all sides are ready to start the mission.
+### Settings:
+How large is the setup area, in square meters:
+
+     setup_zone_area = 50;
+
+### Parameters:
+How long will the setup zone stay up for.
+
+## Spawn Protection
+### Description:
+Nobody likes getting killed because of an accidental grenade or misfire right after the mission starts. This plugin creates a protection zone around each side's respawn point, protecting friendly units from any kind of damage.
+### Settings:
+How large is the spawn protection area, in square meters.
+
+     spawn_protection_area = 50;
+### Parameters:
+How long will the spawn protection stay up for.
+
+## Sync Status
+### Description:
+Whenever a player disconnects or leaves the session for whatever reason, the server will memorize its mission relevant data, like location, AGM status, gear the player had with him and even what vehicle he was in - and then reassign them all upon him/her joining once again.
+
+## Team Roster
+### Description:
+Creates a diary page with information about all members of your side, separated by group, colored by class and denoted by rank. Works with custom callsigns.
+
+## TFAR Compatibility
+### Description:
+Simple plugin that manages TFAR settings and runs a script that allows the AI to hear players talking to each other in Team Speak.
+### Settings:
+    tf_same_sw_frequencies_for_side = true;
+
+    tf_same_lr_frequencies_for_side = true;
+
+    tf_no_auto_long_range_radio = true;
+
+    TF_give_personal_radio_to_regular_soldier = false;
+
+    TF_give_microdagr_to_soldier = false;
+
+## Time Acceleration
+### Description:
+Creates a module that makes time go faster. Can also freeze time.
+### Parameters:
+How fast will time go?
+
+## Time Limit
+### Description:
+After a certain time limit has passed in the mission, the main side in the mission will fail it.
+### Settings:
+At during which minutes should the script remind players of how much time is there left?
+
+     time_alerted_minutes = [120, 60, 15, 1]
