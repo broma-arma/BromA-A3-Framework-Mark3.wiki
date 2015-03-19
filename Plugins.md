@@ -89,12 +89,16 @@ Disables screams of pain.
     [player] spawn BRM_AGM_fnc_AGM_RevivePlayer;
     RETURNS: Nothing.
 
+***
+
 ## AO Limit
 ### Description:
 Runs any code the mission maker wants whenever a player leaves the designated Area of Operations, denoted by a marker named "ao".
 ### Settings
     // Code that will be executed.
     left_ao_do = { hintSilent "Please remain within the Area of Operations." };
+
+***
 
 ## Block third-person
 ### Description:
@@ -107,6 +111,8 @@ Who will be able to use third person mode? DISABLED / EVERYONE / DRIVERS
 Add units who you wish to be exempt from the restriction:
 
     tp_allowed_units = [];
+
+***
 
 ## CH View Distance
 ### Description:
@@ -126,9 +132,13 @@ Max rendering distance for objects.
 
     CHVD_maxObj = 12000;
 
+***
+
 ## Chairs Plugin
 ### Description:
 This is a plugin that makes chairs sittable, [based off this script made by McRae](http://www.armaholic.com/page.php?id=22145). You can also drag them around, but be careful not to trip over them and break your neck.
+
+***
 
 ## Civilian casualties counter
 ### Description:
@@ -140,6 +150,8 @@ Include all sides who will be held accountable for civilian deaths:
 
 ### Parameters:
 How many civilians can be killed before the mission ends.
+
+***
 
 ## Commander Lock
 ### Description:
@@ -153,15 +165,21 @@ TVT mode, meaning the players will have to wait until other sides are ready as w
 
      co_lock_tvt_mode = false;
 
+***
+
 ## CSSA3 Spectator Script
 ### Description:
 [A really well made Spectator Script by Cyrokrypto](http://www.armaholic.com/page.php?id=27948), adapted to work with the default Respawn System in the Framework.
+
+***
 
 ## DAC Plugin
 ### Description:
 Working with DAC can be confusing and painful, especially considering the vast amount of features and customizations. With that in mind, the Framework includes a way to create DAC zones using nothing but verbose sentences, all Headless Client compatible.
 
 This is a large subject, so this plugin is detailed in further detail in its own page.
+
+***
 
 ## F3's Casualties Cap
 ### Description:
@@ -174,6 +192,8 @@ These will determine the GROUPS accounted by the script (must be a string that e
 ### Parameters:
 How many players must be dead (%) in order to fail the mission.
 
+***
+
 ## F3's Body Removal
 ### Description:
 Removes the bodies of any dead AI units that fulfill certain criteria.
@@ -185,6 +205,8 @@ How long it'll take until the corpse is removed:
 How far do players have to be from it:
 
     f_var_removeBodyDistance = 5
+
+***
 
 ## Friendly Fire warning
 ### Description:
@@ -199,6 +221,8 @@ Account for AI units:
 
     friendly_fire_count_AI = false
 
+***
+
 ## Headless Client manager
 ### Description:
 If any of you doesn't know what the Headless Client is, I suggest you start [by reading this page](https://community.bistudio.com/wiki/Arma_3_Headless_Client). Otherwise, this plugin will determine which entity will be tasked with running the relevant AI scripts.
@@ -207,15 +231,21 @@ Uses many functions from the [Core Framework](http://forums.bistudio.com/showthr
 ### Parameters:
 Enable Headless Client?
 
+***
+
 ## Intros
 ### Description:
 Some nice and simple pre-configured intro cutscenes that you can use in your mission.
 ### Settings:
 "ESTABLISHING" will create a establishing shot type of scene on the character, "TEXT" will simply write on the screen the name of the nearest location and time, "CINEMA" will achieve a similar aesthetic but with a border effect and "CUSTOM", well, you're supposed to customize that one.
 
+***
+
 ## JIP Teleport
 ### Description:
 This plugin will create a prompt to all players who Join in Progress, and upon pressing SPACE BAR, they will be teleported to his squad mates or whatever vehicle they happen to be in.
+
+***
 
 ## Loading screen
 ### Description:
@@ -229,13 +259,19 @@ How many seconds until the loading times out:
 
      _timeout = 5;
 
+***
+
 ## Map Cover
 ### Description:
 Covers the AO with a marker in order to emphasize its borders - just make sure you have a rectangular marker in your mission named "ao" in order to define it.
 
+***
+
 ## Mission maker tools
 ### Description:
 Adds a few handy functions to the player when testing single player. Namely, Teleporting, opening the Virtual Arsenal, Initializing all AI units and stopping them from moving.
+
+***
 
 ## Prevent Reslot
 ### Description:
@@ -244,6 +280,8 @@ After a certain period of time, the server will lock players into their current 
 How much time players have to switch before being locked:
 
      mission_preventreslot_timer = 10*60
+
+***
 
 ## Respawn System
 ### Description:
@@ -267,6 +305,8 @@ If players will be able to respawn at all.
 		[4] call BRM_RespawnSystem_callRespawn;    
 	RETURNS: Nothing.
 
+***
+
 ## Setup Zone
 ### Description:
 Creates a perimeter around the players in TvT missions in which they cannot leave, removed only upon a certain time limit is reached or if the Commander Lock plugin is enabled, all sides are ready to start the mission.
@@ -278,6 +318,8 @@ How large is the setup area, in square meters:
 ### Parameters:
 How long will the setup zone stay up for.
 
+***
+
 ## Spawn Protection
 ### Description:
 Nobody likes getting killed because of an accidental grenade or misfire right after the mission starts. This plugin creates a protection zone around each side's respawn point, protecting friendly units from any kind of damage.
@@ -288,13 +330,19 @@ How large is the spawn protection area, in square meters.
 ### Parameters:
 How long will the spawn protection stay up for.
 
+***
+
 ## Sync Status
 ### Description:
 Whenever a player disconnects or leaves the session for whatever reason, the server will memorize its mission relevant data, like location, AGM status, gear the player had with him and even what vehicle he was in - and then reassign them all upon him/her joining once again.
 
+***
+
 ## Team Roster
 ### Description:
 Creates a diary page with information about all members of your side, separated by group, colored by class and denoted by rank. Works with custom callsigns.
+
+***
 
 ## TFAR Compatibility
 ### Description:
@@ -310,11 +358,15 @@ Simple plugin that manages TFAR settings and runs a script that allows the AI to
 
     TF_give_microdagr_to_soldier = false;
 
+***
+
 ## Time Acceleration
 ### Description:
 Creates a module that makes time go faster. Can also freeze time.
 ### Parameters:
 How fast will time go?
+
+***
 
 ## Time Limit
 ### Description:
