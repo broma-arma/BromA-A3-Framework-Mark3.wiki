@@ -19,6 +19,52 @@ It's very important that you understand that every single piece of equipment you
 
 ***
 
+# Mission checklist
+
+These are the recommended steps one should go through while making a mission, in the recommended order.
+
+- [ ] Conceptualize what the mission will play like.
+- [ ] Find an appropriate map.
+- [ ] Create a new folder and name it after said map.
+- [ ] Install the Framework in the folder and add the map to the mission.sqm dependencies.
+- [ ] Decide on a side and remove the unnecessary content included by default.
+- [ ] Remove the extra units and vehicles from your selected side.
+- [ ] Leave only vehicles relevant to the mission.
+- [ ] Start editing the Mission Settings file.
+- [ ] Edit your name, skip the version and the game-mode.
+- [ ] Edit the values about sides and gear, like factions, side colors and callsigns.
+- [ ] Modify the endings if necessary.
+- [ ] Read over the Plugin Settings and modify if necessary.
+- [ ] If necessary, add new loadouts to your mission.
+- [ ] Duplicate the Template sheet and modify the existing values.
+- [ ] Open the faction list and create another case for the faction.
+- [ ] Modify the DAC_Config_Units file to include the proper vehicles to your faction: replace the BLUFOR/OPFOR with the desired ones.
+- [ ] Go to the map and lay down named triggers where the AI should be spawned - do not worry about any code.
+- [ ] Edit the mission_AI file.
+- [ ] Add DAC Zones targeting the previously placed triggers.
+- [ ] Create DAC Camps to support said Zones.
+- [ ] Place Triggers down areas that should be captured and set the appropriate capture condition.
+- [ ] Make sure the Triggers turn a related variable as TRUE when activated.
+- [ ] Edit the Tasks file.
+- [ ] Initialize the capture values as FALSE.
+- [ ] Create new Tasks and write their conditions as string expressions.
+- [ ] Open the Params file and change Weather Conditions parameters if applicable. Don't forget to reload the mission.
+- [ ] Edit whatever other Plugin related parameter if applicable. Don't forget to reload the mission.
+- [ ] Write down the briefing to all relevant sides.
+- [ ] Add whatever gimmicks and extra scripts to the mission.
+- [ ] Make a new loading screen if applicable.
+- [ ] Edit the Intel of the mission with the appropriate naming standards and version.
+- [ ] Save for multiplayer and upload it.
+
+## Testing
+
+- [ ] Your mission contains no unneeded units that come with the Framework.
+- [ ] Players start at their designated spawn point.
+- [ ] Players spawn with the proper gear and equipment.
+- [ ] All your enemies spawn correctly with the proper gear and equipment.
+- [ ] All objectives can be completed and failed.
+- [ ] The mission briefing is readable and properly conveys information about the mission.
+
 # General tips
 
 * **Plan before you act.** Planning a mission before you even go to editor will greatly help you on the design of it. List the tasks, main idea or even scripts that you’ll have to create during the process of making the mission. You can do this by putting down a to-do list on the map with markers, make a fluxogram or write it all in a file.
