@@ -65,6 +65,10 @@ So now that we know what does what, let's add our own Task! Open the aforementio
 
 And we're done. Preview your mission and your Task is good to go.
 
+
+***
+
+
 **Q: My Task isn't working and it's giving me some error with _winCond.**
 
 **A:** You are using an object for your task that doesn't exist or isn't named properly - make sure to double check all of your Tasks are completable!
