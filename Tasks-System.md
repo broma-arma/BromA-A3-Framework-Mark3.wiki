@@ -2,8 +2,6 @@
 
 ArmA is a game, and like all games, the players need objectives, actions you need to perform in order to beat the challenges proposed by you, the mission maker. Now, since it IS a game, setting up those challenges requires some knowledge of scripting, which for some might pose a tough barrier; and since the Framework was build to help these people, a system which allows you to setup those objectives free of any pain or hassle was due in order.
 
-## How to use
-
 First, let's go to where our file for the tasks is. Open:
 
 	mission\objectives\tasks.sqf
@@ -11,6 +9,8 @@ First, let's go to where our file for the tasks is. Open:
 As you can see, a lot of lines which may seem a bit mysterious, but we'll work on it.
 
 Calling a new Task takes a single function - _BRM_fnc_newTask_ - which is then combined with the proper arguments to work itself into what the user wants. Let's go over these arguments, followed by examples.
+
+## Parameters
 
 **1 - Side**. This will determine who will the task be assigned to, which can be either an unit or a side.
 
@@ -48,3 +48,23 @@ _2 - Primary_ objectives must be completed and NOT be failed under any circumsta
 	1
 	2
 
+**7. Conditional Code.** These are basically lines of code you can execute whenever a Task is Assigned, Completed or Failed.
+
+	["hint 'Task Assigned!'", "hint 'Task completed!'", "hint 'Task failed :('"]
+
+Leave them blank ("") if you don't want to use any events.
+
+## Usage
+
+So now that we know what does what, let's add our own Task! Open the aforementioned file, and BEFORE the part where it says `[] spawn BRM_fnc_checkTasks;`, add the code. Considering our previous example, it would be something like this:
+
+`[side_a_side, "newTaskBLU01",
+["Destroy the Anti-Air Vehicle.", 
+"In order to destroy the Vehicle, make sure your explosives specialist is alive and has the assigned satchel charges on hand. Around two should be enough to deal significant damage to it."],
+["(true)", "(not alive myMissionTarget)", "(targetEscaped)"], 2, ["hint 'Task Assigned!'", "hint 'Task completed!'", "hint 'Task failed :('"]] spawn BRM_fnc_newTask;`
+
+And we're done. Preview your mission and your Task is good to go.
+
+**Q: My Task isn't working and it's giving me some error with _winCond.**
+
+**A:** You are using an object for your task that doesn't exist or isn't named properly - make sure to double check all of your Tasks are completable!
