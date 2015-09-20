@@ -1,6 +1,13 @@
 # Framework Plugins
 Plugins are the backbone of the Framework, determining what features are added into the mission and how they are configured - and as such they behave in a fundamentally modular manner, configured to not only work out of the box with the rest of the Framework, but also simple to be disabled and removed should the mission maker call for it.
 
+### Disabling Plugins
+If one or more features aren't what you need in your mission, worry not, as removing them is very simple. Open and comment whatever you desire from:
+
+	framework\plugins\plugins.cpp
+
+Keep in mind that every single plugin has been added for a reason and is properly optimized - removing plugins to avoid "bloat" might be tempting but it solves a problem that doesn't exist in the first place.
+
 ## LIST OF PLUGINS
 * [ACE3 Compatibility](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#ace3-compatibility)
 * [AGM Compatibility](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#agm-compatibility)
