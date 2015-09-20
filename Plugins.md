@@ -2,6 +2,7 @@
 Plugins are the backbone of the Framework, determining what features are added into the mission and how they are configured - and as such they behave in a fundamentally modular manner, configured to not only work out of the box with the rest of the Framework, but also simple to be disabled and removed should the mission maker call for it.
 
 ## LIST OF PLUGINS
+* [ACE3 Compatibility](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#ace3-compatibility)
 * [AGM Compatibility](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#agm-compatibility)
 * [AO Limiting](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#ao-limit)
 * [Block third-person](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#block-third-person)
@@ -20,12 +21,102 @@ Plugins are the backbone of the Framework, determining what features are added i
 * [Prevent Reslot](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#prevent-reslot)
 * [Respawn System](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#respawn-system)
 * [Setup Zone](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#setup-zone)
+* [Spawn AI](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#spawn-ai)
 * [Spawn Protection](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#spawn-protection)
 * [Synchronize Status](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#sync-status)
 * [Team Roster](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#team-roster)
 * [TFAR Compatibility](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#tfar-compatibility)
 * [Time Acceleration](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#time-acceleration)
 * [Time Limit](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Plugins#time-limit)
+
+***
+
+## ACE3 Compatibility
+
+### Description:
+The plugin will spawn all modules required to make ACE3 work dynamically, without the necessity of placed modules. Thanks to it, several parameters may be set on an individual mission standard.
+### Parameters:
+Revive time - determines how long players will have to live after going unconscious.
+Lives - How many times can a player die before no longer being able to get up.
+Medical System - determines between the Advanced and Basic medical system.
+Make everyone medic - Self-explanatory.
+### Settings:
+
+All settings can be found at mission\settings\mods-settings\ace3-settings.sqf.
+
+Enables litter and discards upon treatment.
+
+	ACE_medicalTreatment_allowLitter = true;
+	
+Delay for removing litter objects in seconds.
+
+	ACE_medicalTreatment_litterRemove = 3000;
+	
+Enable screams of pain.	
+	
+	ACE_Medical_screams = true;
+	
+Damage a player can sustain before being killed.
+
+	ACE_Medical_playerDamage = 1;
+	
+Damage the AI can sustain before being killed
+
+	ACE_Medical_aiDamage = 1;
+	
+Enables unconscious states for AI-controlled units.
+
+	ACE_Medical_unconAI = 0;
+	
+Prevents units from dying instantly and makes them unconscious instead.
+
+	ACE_Medical_preventInstaDeath = true;
+	
+Coefficient to modify the bleeding speed
+
+	ACE_Medical_bleeding = 1;
+	
+Coefficient to modify the pain
+
+	ACE_Medical_pain = 1;
+	
+Advanced medical settings:
+	
+Select what units the medical system will be enabled for (adv only).
+
+	ACE_Medical_enableFor = 0;
+	
+Enable wounds reopening.
+
+	ACE_Medical_advWounds = true;
+	
+Enable damage from vehicle crashes
+
+	ACE_Medical_Veh = true;
+	
+Who can use the PAK?
+
+	ACE_medicalTreatment_usePAK = 1;
+	
+Consume PAK on treatment
+
+	ACE_medicalTreatment_consumePAK = 1;
+	
+Locations enabled for PAK use
+
+	ACE_medicalTreatment_usePAKLocation = 0;
+	
+Who can use the surgical kit?
+
+	ACE_medicalTreatment_useSurgKit = 1;
+	
+Consume a Surgical Kit on treatment
+
+	ACE_medicalTreatment_consumeSurgKit = 0;
+	
+Locations enabled for Surgical Kit use
+
+	ACE_medicalTreatment_useSurgKitLocation = 0;
 
 ***
 
@@ -317,6 +408,33 @@ How large is the setup area, in square meters:
 
 ### Parameters:
 How long will the setup zone stay up for.
+
+***
+
+## Spawn AI
+
+### Description:
+Ever needed to spawn some AI in your mission without wanting to deal with DAC's limitations, but short of time to learn something new? Don't worry, the Framework has you covered. This plugin will handle AI spawning in an extremely flexible and simple manner, and in only a few minutes you'll have your enemies up and running.
+### Examples and parameters:
+The plugin utilizes only a single function, BRM_SpawnAI_fnc_infantry (although it does way more than just create infantry).
+
+	[WEST, "USARMY", 0, 2, 1, 0.5, "AWARE", "YELLOW", "PARADROP", ["B_Heli_Light_01_F"], true, ["point_2_1"], ["point_2_LZ"], ["point_2_2"], [200,100,50]] spawn BRM_SpawnAI_fnc_infantry;
+
+	0 - Side of the units. (SIDE)
+	1 - Loadout. (STRING)
+	2 - Type of units (NUMBER): 0: Regular infantry, 1: Recon, 2: Snipers
+	3 - How many groups will be spawned. (NUMBER)
+	4 - The size of the groups. (NUMBER): 0: Duo, 1: Fire-team, 2: Squad, 3: Platoon
+	5 - Unit skill. (SCALAR)
+	6 - Behavior. (STRING)
+	7 - Combat mode. (STRING)
+	8 - Task. (STRING) "ATTACK" / "DEFEND" / "PATROL" / "PARADROP"
+	9 - Possible vehicles to be used. (ARRAY of VEHICLES) - This may be left empty.
+	10 - Whether the vehicle will return after dropping off the infantry.
+	11 - Possible starting points. (ARRAY of MARKERS)
+	12 - Possible LZ/drop-off points. (ARRAY of MARKERS) - This may be left empty.
+	13 - Possible end points. (ARRAY of MARKERS)
+	14 - Radius of spawn (ARRAY): [Start, LZ, End]
 
 ***
 
