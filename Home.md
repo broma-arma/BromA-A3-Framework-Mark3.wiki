@@ -10,6 +10,8 @@ With these people in mind, an array of members from the BromA group stepped up t
 
 It is our hope that we have succeeded. Good luck.
 
+***
+
 ### To-do list, in order of priority
 *   [ ] Loadout System
 *   [ ] Cargo System
