@@ -9,3 +9,11 @@ The idea of being able to make your own missions which will be played by dozens 
 With these people in mind, an array of members from the BromA group stepped up to solve this problematic task: create an easy and intuitive enough way for those who are new to mission making - while upholding commonly required standards seen on regular missions.
 
 It is our hope that we have succeeded. Good luck.
+
+### To-do list, in order of priority
+*   [ ] Loadout System
+*   [ ] Cargo System
+*   [ ] Common Events
+*   [ ] Ending System
+*   [ ] API Functions
+*   [ ] Mission Info
