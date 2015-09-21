@@ -130,6 +130,6 @@ Even the great Missions you'll make must come to an end. With that in mind, the 
 
 Don't bother trying to guess this one: turning this off will stop JIPs from joining the mission - particularly useful for TvTs.
 
-### Loading mod settings
+## Loading mod settings
 
 In order to configure other mods, please refer to their individual config files, located right within the mods-settings folder.
