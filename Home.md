@@ -16,6 +16,6 @@ It is our hope that we have succeeded. Good luck.
 *   [ ] Loadout System
 *   [ ] Cargo System
 *   [x] Common Events
-*   [ ] Ending System
+*   [x] Ending System
 *   [ ] API Functions
 *   [ ] Mission Info
