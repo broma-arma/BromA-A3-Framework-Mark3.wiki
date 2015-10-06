@@ -14,7 +14,7 @@ It is our hope that we have succeeded. Good luck.
 
 ### To-do list, in order of priority
 *   [ ] Loadout System
-*   [ ] Cargo System
+*   [x] Cargo System
 *   [ ] Custom Scripts
 *   [x] Common Events
 *   [x] Ending System
