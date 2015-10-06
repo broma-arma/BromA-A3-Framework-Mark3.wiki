@@ -18,4 +18,4 @@ It is our hope that we have succeeded. Good luck.
 *   [x] Common Events
 *   [x] Ending System
 *   [ ] API Functions
-*   [ ] Mission Info
+*   [x] Mission Info
