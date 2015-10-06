@@ -2,7 +2,7 @@ As with most games, ArmA has several events that are triggered according to what
 
     \framework\engine\events
 
-If you're new to Event Handlers, [read this text in the BI Wiki](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers).
+If you're new to Event Handlers, [read this page in the BI Wiki](https://community.bistudio.com/wiki/Arma_3:_Event_Handlers).
 
 ***
 
