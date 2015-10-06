@@ -88,11 +88,11 @@ The class of the group, as we defined previously, can be either infantry, vehicl
 
 ### 4 Examples
 
-'[trg1, "Create an activated easy default enemy zone named anything on network random, with 1 squad of infantry."] spawn BRM_DAC_fnc_new;'
+    '[trg1, "Create an activated easy default enemy zone named anything on network random, with 1 squad of infantry."] spawn BRM_DAC_fnc_new;'
 
 As you can see, the sentence has all of the elements defined previously. This line will tell the text-processing function to create an activated, easy difficulty, default loadout, enemy affiliated zone with a random name 'DACZone#', a random network '#', and one squad of infantry on the surroundings of trigger 'trg1'. The 'spawn BRM_DAC_fnc_new;' at the end of the line will call the text-processor to sweep through the sentence, eliminate irrelevant clutter and process the information to the zone creator, which will put everything in DAC's parameters.
 
-'[op1, "Create an automatic hard TKMILITIA enemy zone named zone1 on network 1, with 2 squads of infantry, 2 fire-teams of vehicles and 1 group of armor."] spawn BRM_DAC_fnc_new;'
+    '[op1, "Create an automatic hard TKMILITIA enemy zone named zone1 on network 1, with 2 squads of infantry, 2 fire-teams of vehicles and 1 group of armor."] spawn BRM_DAC_fnc_new;'
 
 This sentence, in change, will create an automatically-activated, hard difficulty, loadout relative to what is written in TKMILITIA.sqf, enemy affilated zone named 'zone1', on network 1 with two squads of infantry, two fire-teams of vehicles, and 1 group of armor.
 
