@@ -17,5 +17,5 @@ It is our hope that we have succeeded. Good luck.
 *   [ ] Cargo System
 *   [x] Common Events
 *   [x] Ending System
-*   [ ] API Functions
+*   [x] API Functions
 *   [x] Mission Info
