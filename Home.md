@@ -12,10 +12,20 @@ It is our hope that we have succeeded. Good luck.
 
 ***
 
-### To-do list, in order of priority
-*   [ ] Loadout System
-*   [x] Cargo System
-*   [x] Common Events
-*   [x] Ending System
-*   [x] API Functions
-*   [x] Mission Info
+## Getting started
+
+[Firstly, understand how units are configured.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Units)
+
+[Learn how to configure the general settings in your Mission.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Mission-Settings)
+
+[https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Tasks-System](Add some objectives.)
+
+[https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/DAC-Plugin](Understand how to use DAC to spawn enemies.)
+
+[https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Loadout-and-Cargo-System](Customize player and enemy loadouts for extra precision.)
+
+[https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Ending-System](Finish it off.)
+
+Of course, that's not all there is to learn. Check out the Pages bar to the side to get the full picture of the documentation.
+
+If you're looking to improve your mission making in a fundamental way, [feel free to check this guide out](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Mission-Design).
