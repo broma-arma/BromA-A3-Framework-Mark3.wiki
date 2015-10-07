@@ -56,3 +56,54 @@ In the end, we should have something like:
      [this, "opfor", ["ammo"","medical","medical_adv"]] spawn BRM_fnc_assignCargo
 
 Look at the examples included in the default Framework scenario: they should give you a good idea on how it's done.
+
+## Loadouts
+
+### Configuring
+
+In order to utilize the loadout system included in the Framework, first we must create and then secondly link the _loadout sheet_ we want to utilize. Create your sheets at:
+
+    \mission\loadouts\factions
+
+And link them at:
+     
+    \mission\loadouts\faction-list.sqf
+
+Let's take a look at the former and understand how these are linked.
+
+    case "CSAT": {
+        #include "factions\csat.sqf"
+    };
+
+As you can see, simply attribute a name to the loadout, and then `#include` the sheet within.
+
+### Editing a Loadout
+
+Let's go over:
+
+    \mission\loadouts\factions
+
+And open `nato.sqf`. Clocking about 350 lines, at first the loadout sheets might appear to be bloated and cluttered, but consider how many classes and units are fully supported, with AGM, ACE3 and even vanilla medical systems integrated, hopefully you'll understand how truly efficient it really is.
+
+Each sheet is divided into **7** parts:
+
+1. **Unit Info** - determines details about the faction itself.
+2. **Weapons** - weapons utilized by the faction.
+3. **Ammo Count** - how much ammo will the faction have.
+4. **Medical Supplies** - amount of meds the units and medics will have.
+5. **Uniforms** - the dressing gear utilized by the faction.
+6. **Unit Loadout** - what will each individual unit class have.
+7. **Misc** - maps, compass, NVs, everything considered an essential.
+
+Let's cover each individual one.
+
+***
+
+
+**Unit Info**
+
+* **_defaultSide** - The faction's side alignment, important for radios and some other things.
+* **_defaultVoice** - Voices spoken by the faction, supporting multiple. Check the available ones at `broma-people-list.sqf` within your `content` folder.
+* **_defaultFace** - Faces and skins in your faction. Check the available ones at `broma-people-list.sqf` within your `content` folder.
+* **_defaultName** - Names. Check the available ones at `broma-people-list.sqf` within your `content` folder.
+* **_defaultInsignia** - Which insignia or patch will the faction wear? Note: medics will by default wear the red cross patch.
