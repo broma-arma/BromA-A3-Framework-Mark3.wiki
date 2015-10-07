@@ -139,4 +139,19 @@ Support for the HMG and tripods also included.
 
 **UNITS**
 
-Each and every different unit has the potential to be customized like any other.
+Each and every different unit has the potential to be customized like any other. Let's go over the individual functions to make sure you run into no trouble.
+
+* _ _useUniform_ will add the designated HEAD, UNIFORM, VEST and BACKPACK to the unit.
+* _ _addToVest / _addToBackpack / _addToUniform_ adds whatever designated item to the piece.
+* _ _addWeaponKit_ gives the unit the desired weapon and the amount of rounds.
+* _ _attachToWeapon_ attaches the designated equipment to either your "primary" or "secondary" weapon.
+* _ _addRadio_ will add a radio to the unit. "BP" for a backpack radio, "LR" for a long-range, "SR" for a short-range. This function is both ACRE2 and TFAR compatible.
+* _ _linkItem_ gives and links items such as maps, compass and other things with the unit.
+
+**MISC**
+
+Just the regular stuff: adds SR radios, maps, earplugs, etc.
+
+## In closing
+
+This loadout system has been tried and tested for a loooooong time within this community, being met with a huge amount of success between its users. It goes without saying it still has ways to go, but we are confident you will certainly find ease when it comes to creating your own customized factions in order to add some extra realism to your missions.
