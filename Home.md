@@ -18,13 +18,13 @@ It is our hope that we have succeeded. Good luck.
 
 [Learn how to configure the general settings in your Mission.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Mission-Settings)
 
-[https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Tasks-System](Add some objectives.)
+[Add some objectives.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Tasks-System)
 
-[https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/DAC-Plugin](Understand how to use DAC to spawn enemies.)
+[Understand how to use DAC to spawn enemies.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/DAC-Plugin)
 
-[https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Loadout-and-Cargo-System](Customize player and enemy loadouts for extra precision.)
+[Customize player and enemy loadouts for extra precision.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Loadout-and-Cargo-System)
 
-[https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Ending-System](Finish it off.)
+[Finish it off.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Ending-System)
 
 Of course, that's not all there is to learn. Check out the Pages bar to the side to get the full picture of the documentation.
 
