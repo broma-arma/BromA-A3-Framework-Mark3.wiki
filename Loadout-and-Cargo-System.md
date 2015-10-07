@@ -48,7 +48,7 @@ Feel free to play around and add your own loadout cases as your mission demands.
 In order to use the cargo system, we'll be utilizing the function _BRM_fnc_assignCargo_, with the following parameters:
 
 1. The object where the cargo will go. _this_ or _myBox
-2. Side the object belongs to (determines radios placed). _"opfor"_, _"blufor", etc.
+2. Faction the object belongs to. Apart from the faction name, _"opfor"_, _"blufor", etc may also be utilized.
 3. Array containing all cargo cases. _["ammo", "ammo_big"]_
 
 In the end, we should have something like:
@@ -83,7 +83,7 @@ Let's go over:
 
     \mission\loadouts\factions
 
-And open `nato.sqf`. Clocking about 350 lines, at first the loadout sheets might appear to be bloated and cluttered, but consider how many classes and units are fully supported, with AGM, ACE3 and even vanilla medical systems integrated, hopefully you'll understand how truly efficient it really is.
+And open `mujahideen.sqf`. Clocking about 350 lines, at first the loadout sheets might appear to be bloated and cluttered, but consider how many classes and units are fully supported, with AGM, ACE3 and even vanilla medical systems integrated, hopefully you'll understand how truly efficient it really is.
 
 Each sheet is divided into **7** parts:
 
@@ -100,10 +100,43 @@ Let's cover each individual one.
 ***
 
 
-**Unit Info**
+**UNIT INFO**
 
 * **_defaultSide** - The faction's side alignment, important for radios and some other things.
 * **_defaultVoice** - Voices spoken by the faction, supporting multiple. Check the available ones at `broma-people-list.sqf` within your `content` folder.
 * **_defaultFace** - Faces and skins in your faction. Check the available ones at `broma-people-list.sqf` within your `content` folder.
 * **_defaultName** - Names. Check the available ones at `broma-people-list.sqf` within your `content` folder.
 * **_defaultInsignia** - Which insignia or patch will the faction wear? Note: medics will by default wear the red cross patch.
+
+**WEAPONS**
+
+* **_commonRIFLE** / **_commonPISTOL** / **_commonMG** / **_commonX** - A peculiarity of the Framework loadout system, this system allows you to determine weapons which will be shared across all other classes.
+
+> _Suppose in your loadout you have a Rifleman, an RTO, an Explosives Specialist, and a Medic. Usually, these classes just use a regular rifle, let's say an AKM. But what if we want to change that to a more modern AK-74? Instead of going through every single one of them, we can simply change their _commonRIFLE value to _AK74M and everything - ammo included - will fall in place._
+
+* **_commonAT** - Anti-tank weapon carried by infantry.
+* **_specAT** - Anti-tank weapon carried by specialists.
+* **_commonRCO** / **_commonCCO** / **_commonSUPPRESSOR** - Weapon attachments.
+* **_NVG** - Night Vision Goggles, may be left out empty.
+
+**AMMO COUNT**
+
+* **_countX** - Determines the amount of magazines for the determined weapon.
+* **_countXLOW** - Same as above but for units with low carry capacity.
+* **_countXCARGO** - How many magazines will be included in the faction's cargo supplies.
+
+**MEDICAL SUPPLIES**
+
+Determines the amount of medical supplies the faction's medics and regular units will carry - should be entirely self-explanatory.
+
+**UNIFORMS**
+
+This section allows you to customize the uniforms and clothes worn by the units, divided by _HEAD_, _UNIFORM_, _VEST_, and _BACKPACK_. Same deal as before: for each class you may set it to be unique or just use it some other already defined value, like _commonVEST
+
+A very common pattern is to make an array with possible uniforms, and then select them randomly through `_randomHEAD = _headsLIST call BIS_fnc_selectRandom`, as seem in the Mujahideen loadout.
+
+Support for the HMG and tripods also included.
+
+**UNITS**
+
+Each and every different unit has the potential to be customized like any other.
