@@ -15,10 +15,7 @@ It is our hope that we have succeeded. Good luck.
 ## Installing
 
 1. [Download the Framework.](https://github.com/Neefay/BromA-A3-Framework-Mark3/archive/master.zip)
-2. Go to your missions folder, usually located at:
-
-     C:\Users\USERNAME\Documents\Arma 3 - Other Profiles\USERNAME\missions
-
+2. Go to your missions folder, usually located at `C:\Users\USERNAME\Documents\Arma 3 - Other Profiles\USERNAME\missions`
 3. Make a folder named _broma_framework_a3_mk2.vr_, and extract the contents of _BromA-A3-Framework-Mark3-master_, located within the zip you've downloaded in step 1.
 4. Open ArmA 3 and go to the Editor.
 5. Hit CTRL+O, select the Virtual Reality map and load the Framework scenario.
