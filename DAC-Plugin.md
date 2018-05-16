@@ -75,11 +75,17 @@ The network parameter works with numbers. Any number from 1 to infinite will des
 
 The group quantity, alike the network parameter, will be measured in numbers. Sentences like '3 groups', '2 fire-teams', '4 squads', and the like will be accepted by the text processor.
 
-Refer to the following guide to see the number of units a tier will spawn.
-- TIER1 (group, groups, unit, units, team, teams) = 1-2~ units
-- TIER2 (fire-team, fire-teams) = 3-4~ units
-- TIER3 (section, sections) 5-8~ units
-- TIER4 (squad, squads) 9-12~ units
+**Infantry, Wheeled, Helicopter**:
+- TIER1 (group, groups, unit, units, team, teams): 2 - 4 units
+- TIER2 (fire-team, fire-teams): 3 - 6 units
+- TIER3 (section, sections): 4 - 8 units
+- TIER4 (squad, squads): 6 - 12 units
+
+**Tracked**:
+- TIER1 (group, groups, unit, units, team, teams): 1 unit
+- TIER2 (fire-team, fire-teams): 1 - 2 units
+- TIER3 (section, sections): 1 - 3 units
+- TIER4 (squad, squads): 2 - 4 units
 
 ### 3.9 Group class
 
