@@ -14,12 +14,28 @@ It is our hope that we have succeeded. Good luck.
 
 ## Installing
 
-1. [Download the Framework.](https://github.com/Neefay/BromA-A3-Framework-Mark3/archive/master.zip)
-2. Go to your missions folder, usually located at `C:\Users\USERNAME\Documents\Arma 3 - Other Profiles\USERNAME\missions`
-3. Make a folder named _broma_framework_a3_mk2.vr_, and extract the contents of _BromA-A3-Framework-Mark3-master_, located within the zip you've downloaded in step 1.
-4. Open ArmA 3 and go to the Editor.
-5. Hit CTRL+O, select the Virtual Reality map and load the Framework scenario.
-6. That's it, have fun!
+1. Open Eden Editor with the map you wan't to create a mission on.
+2. Save the mission, with the name format of `author_typePlayers_name_version`. E.g. `me_co20_BestMissionEver_v1`
+- author: Your name
+- typePlayers: Mission type and maximum players
+
+Mission Type | Name Type
+------------ | -------------
+COOP | co
+CO-TvT | cotvt
+Race | r
+TvT | tvt
+Zeus | z
+Warlords | wl
+
+- name: Mission name, should not contain periods (`.`)
+- version: Mission version
+
+3. Go to your missions folder, usually located at `%USERPROFILE%\Documents\Arma 3 - Other Profiles\PROFILENAME\missions` or `%USERPROFILE%\Documents\Arma 3\missions`, if using the default profile.
+4. Open the folder of the mission that you saved in step 2.
+5. [Download the Framework.](https://github.com/Neefay/BromA-A3-Framework-Mark3/releases/latest) and extract into the mission folder.
+6. Re-open the mission in the editor.
+7. That's it, have fun!
 
 ## Getting started
 
