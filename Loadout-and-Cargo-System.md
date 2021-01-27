@@ -29,7 +29,7 @@ The available faction names can be found in the Addon's [loadouts/faction-list.s
 
 ### Modify
 
-If a faction doesn't quite fit your needs, the Framework allows making modifications to an faction's loadout.
+If a faction doesn't quite fit your needs, the Framework allows making modifications to a faction's loadout.
 
 As an example, let's say you want to use `"NATO"`, but want `_countRIFLE` to be `5`:
 1. In the Framework's [mission/settings/mission-settings.sqf](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L66), add the faction to the `modified_loadouts` array.<br />For our example, we'll add `"NATO"`: `modified_loadouts = ["NATO"];`
@@ -103,7 +103,7 @@ Each sheet is divided into **7** parts:
 * **_factionID** - Shortened version of the faction's name, preferably the same as the filename uppercased. E.g. `"PMC"`
 * **_factionName** - Name of the faction. E.g. `"Private Military Contractor"`
 * **_factionStructure** - ID of the [structure](#structures) that the faction uses.
-* **_factionCallsigns** - Array of group callsigns. Default options are [`_defaultCallsignBLUFOR`](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/includes/default-values.sqf#L6), [`_defaultCallsignOPFOR`](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/includes/default-values.sqf#L11), and [`_defaultCallsignINDFOR`](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/includes/default-values.sqf#L16).
+* **_factionCallsigns** - Array of group callsigns. Default options are [`_defaultCallsignBLUFOR`](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L111), [`_defaultCallsignOPFOR`](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L117), and [`_defaultCallsignINDFOR`](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L123).
 * **_defaultSide** - The faction's side alignment, important for radios and some other things.
 * **_defaultVoice** - Voices spoken by the faction, supporting multiple. Check the available ones [here](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
 * **_defaultFace** - Faces and skins in your faction. Check the available ones in [here](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
