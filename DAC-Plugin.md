@@ -61,7 +61,17 @@ Loadouts defined in the faction_list.sqf folder located at (\mission\loadouts) w
 
 ### 3.5 Affiliation
 
-This parameter will be defined by three codewords. 'friendly', 'enemy', and 'neutral'. It's pretty self-explanatory. Friendly will designate a friendly force (code relative to the players' side), Enemy will designate an enemy force and neutral, well, you can figure it out.
+This parameter defines the side of the spawned units.
+
+Option     | Description                                    | Aliases
+----------:| ---------------------------------------------- | -------
+"blufor"   | The BLUFOR (Blue Forces) side.                 | "west"
+"opfor"    | The OPFOR (Opposing Forces) side.              | "redfor", "east"
+"indfor"   | The INDFOR (Independent Forces/Guerilla) side. | "independent", "resistance", "guerilla", "guer"
+"civilian" | The civilian side.                             | "civilians", "civies", "civ"
+"side_a"   | [side_a_side](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L75) | "friendly"
+"side_b"   | [side_b_side](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L80) | "enemy"
+"side_c"   | [side_c_side](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L89) | "neutral"
 
 ### 3.6 Zone name
 
