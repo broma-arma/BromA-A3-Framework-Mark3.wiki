@@ -193,8 +193,13 @@ Disables screams of pain.
 ### Description:
 Runs any code the mission maker wants whenever a player leaves the designated Area of Operations, denoted by a marker named "ao".
 ### Settings
-    // Code that will be executed.
+Code that will be executed when a player leaves the area.
+*_pos* - Position within the area.
+*_targetObject* - Player, or player's vehicle, that left the area.
+
     left_ao_do = { hintSilent "Please remain within the Area of Operations." };
+    left_ao_do = { _targetObject setPos _pos };
+    left_ao_do = { _targetObject setDamage 1 };
 
 ***
 
