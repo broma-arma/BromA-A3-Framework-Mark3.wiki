@@ -1,5 +1,5 @@
 
-![Framework Logo](http://puu.sh/gvzlF/ab592e6390.png)
+![Framework Logo](https://user-images.githubusercontent.com/204475/176462585-ff1a60ba-f562-49bb-91c4-d82ee31e35a1.png)
 
 The ArmA series is well known for being a flagship PC game - it is heavy to run, ostensibly large in scale and most importantly highly customizable - indeed modding and adapting to fit the interests of the community is where the game truly shines: from playable units to weapons and vehicles, users are invited to make their own assets into the game, creating a wide array of possibilities and unique situations.
 
