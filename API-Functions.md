@@ -113,7 +113,7 @@ _nul = [thisTrigger, "(side _x == civilian) && (alive _x)", "[_x, 'RACS'] call B
 	<tr><td colspan="2">Returns the relevant information about any side.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Side whose information should be returned. (SIDE)<br />
-		1 - The type of information. (STRING)
+		1 - The type of information: "faction", "side", "color", "name", "skill", "callsigns", "units", "vehicles", "objects", or "dacCamps" (STRING)
 	</td></tr>
 	<tr><td><strong>RETURNS</strong></td><td>The requested information. (ANY)</td></tr>
 	<tr><td><strong>USAGE</strong></td><td><pre lang="sqf"><code>[west, "callsigns"] call BRM_FMK_fnc_getSideInfo;
