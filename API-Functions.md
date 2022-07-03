@@ -125,7 +125,7 @@ _nul = [thisTrigger, "(side _x == civilian) && (alive _x)", "[_x, 'RACS'] call B
 
 ### getUnitsArray
 <table>
-	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_getUnitsArray.sqf">BRM_FMK_fnc_getUnitsArray</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_getUnitsArray.sqf">BRM_FMK_fnc_getUnitsArray</a> - <strong>DEPRECATED</strong>: Use <a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/API-Functions#getSideInfo">BRM_FMK_fnc_getSideInfo</a>.</td></tr>
 	<tr><td colspan="2">Returns an array containing unit class names for the side</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Side to get the unit class names of. (SIDE)
