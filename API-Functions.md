@@ -4,7 +4,7 @@ Sometimes in your missions, you'll want to do some scripting of your own, and th
 
 ### addIfNew
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_addIfNew.sqf">BRM_FMK_fnc_addIfNew</a> - <strong>DEPRECATED</strong>: Use <a href="https://community.bistudio.com/wiki/pushBackUnique">pushBackUnique</a>.</td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_addIfNew.sqf">BRM_FMK_fnc_addIfNew</a> - <strong>DEPRECATED</strong>: Use <a href="https://community.bistudio.com/wiki/pushBackUnique">pushBackUnique</a>.</td></tr>
 	<tr><td colspan="2">Adds an item to an array if it doesn't currently exists in it - otherwise replaces the current index.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Item to add (ANY)<br />
@@ -18,7 +18,7 @@ Sometimes in your missions, you'll want to do some scripting of your own, and th
 
 ### appendIndices
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_appendIndices.sqf">BRM_FMK_fnc_appendIndices</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_appendIndices.sqf">BRM_FMK_fnc_appendIndices</a></td></tr>
 	<tr><td colspan="2">Returns an array of the specified indices appended together.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Source array (ARRAY)<br />
@@ -32,7 +32,7 @@ Sometimes in your missions, you'll want to do some scripting of your own, and th
 
 ### callCodeArea
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_callCodeArea.sqf">BRM_FMK_fnc_callCodeArea</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_callCodeArea.sqf">BRM_FMK_fnc_callCodeArea</a></td></tr>
 	<tr><td colspan="2">Executes code on all units inside a trigger area. Call this from a trigger init field.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - thisTrigger (TRIGGER)<br />
@@ -49,7 +49,7 @@ _nul = [thisTrigger, "(side _x == civilian) && (alive _x)", "[_x, 'RACS'] call B
 
 ### colorToHex
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_colorToHex.sqf">BRM_FMK_fnc_colorToHex</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_colorToHex.sqf">BRM_FMK_fnc_colorToHex</a></td></tr>
 	<tr><td colspan="2">Converts a CfgMarkerColors name to its hexadecimal equivalent.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Color name (STRING)<br />
@@ -63,7 +63,7 @@ _nul = [thisTrigger, "(side _x == civilian) && (alive _x)", "[_x, 'RACS'] call B
 
 ### garrisonUnits
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_garrisonUnits.sqf">BRM_FMK_fnc_garrisonUnits</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_garrisonUnits.sqf">BRM_FMK_fnc_garrisonUnits</a></td></tr>
 	<tr><td colspan="2">Teleports the units to random windows of the building(s) within the distance. Faces units in the right direction and orders them to stand up or crouch on a roof. Units will only fill the building to as many positions as there are windows. Multiple buildings can be filled either evenly or to the limit of each sequentially</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - The building(s) nearest this position is used. (ARRAY)<br />
@@ -82,7 +82,7 @@ _nul = [thisTrigger, "(side _x == civilian) && (alive _x)", "[_x, 'RACS'] call B
 
 ### getFactionVehicles
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_getFactionVehicles.sqf">BRM_FMK_fnc_getFactionVehicles</a> - <strong>DEPRECATED</strong>: Use <a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/API-Functions#appendIndices">BRM_FMK_fnc_appendIndices</a>.</td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_getFactionVehicles.sqf">BRM_FMK_fnc_getFactionVehicles</a> - <strong>DEPRECATED</strong>: Use <a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/API-Functions#appendIndices">BRM_FMK_fnc_appendIndices</a>.</td></tr>
 	<tr><td colspan="2">'Alias' for appendIndices</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Source array (ARRAY)<br />
@@ -96,7 +96,7 @@ _nul = [thisTrigger, "(side _x == civilian) && (alive _x)", "[_x, 'RACS'] call B
 
 ### getGear
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_getGear.sqf">BRM_FMK_fnc_getGear</a> - <strong>DEPRECATED</strong>: Use <a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/API-Functions#getUnitLoadout">getUnitLoadout</a>.</td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_getGear.sqf">BRM_FMK_fnc_getGear</a> - <strong>DEPRECATED</strong>: Use <a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/API-Functions#getUnitLoadout">getUnitLoadout</a>.</td></tr>
 	<tr><td colspan="2">Returns an array containing all items of a given unit</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - A player object. (OBJECT)
@@ -109,7 +109,7 @@ _nul = [thisTrigger, "(side _x == civilian) && (alive _x)", "[_x, 'RACS'] call B
 
 ### getSideInfo
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_getSideInfo.sqf">BRM_FMK_fnc_getSideInfo</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_getSideInfo.sqf">BRM_FMK_fnc_getSideInfo</a></td></tr>
 	<tr><td colspan="2">Returns the relevant information about any side.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Side whose information should be returned. (SIDE)<br />
@@ -125,7 +125,7 @@ _nul = [thisTrigger, "(side _x == civilian) && (alive _x)", "[_x, 'RACS'] call B
 
 ### getUnitsArray
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_getUnitsArray.sqf">BRM_FMK_fnc_getUnitsArray</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_getUnitsArray.sqf">BRM_FMK_fnc_getUnitsArray</a></td></tr>
 	<tr><td colspan="2">Returns an array containing unit class names for the side</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Side to get the unit class names of. (SIDE)
@@ -138,7 +138,7 @@ _nul = [thisTrigger, "(side _x == civilian) && (alive _x)", "[_x, 'RACS'] call B
 
 ### newMarker
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_newMarker.sqf">BRM_FMK_fnc_newMarker</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_newMarker.sqf">BRM_FMK_fnc_newMarker</a></td></tr>
 	<tr><td colspan="2">Creates a marker with the specified settings.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - (OPTIONAL) Marker locality - true for global. Default false. (BOOLEAN)<br />
@@ -171,7 +171,7 @@ _markerName = [false, nil, enemy, nil, nil, "hd_warning", "ColorRed", [0.5, 0.5]
 
 ### newMarkerArea
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_newMarkerArea.sqf">BRM_FMK_fnc_newMarkerArea</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_newMarkerArea.sqf">BRM_FMK_fnc_newMarkerArea</a></td></tr>
 	<tr><td colspan="2">Easier and shorter way to create markers. Makes an area marker.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Locality - "global" or "local" (STRING)<br />
@@ -193,7 +193,7 @@ _mynewMarker = ["local", (getPos player), "ELLIPSE", "Cross", "ColorRed", [250,2
 
 ### newMarkerIcon
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_newMarkerIcon.sqf">BRM_FMK_fnc_newMarkerIcon</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_newMarkerIcon.sqf">BRM_FMK_fnc_newMarkerIcon</a></td></tr>
 	<tr><td colspan="2">Easier and shorter way to create markers. Makes an icon marker.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Locality - "global" or "local" (STRING)<br />
@@ -215,7 +215,7 @@ _mynewMarker = ["local", (getPos enemy), "hd_warning", "ColorRed", "Enemy infant
 
 ### playGlobal
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_playGlobal.sqf">BRM_FMK_fnc_playGlobal</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_playGlobal.sqf">BRM_FMK_fnc_playGlobal</a></td></tr>
 	<tr><td colspan="2">Plays a track global to all players.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Track. (STRING)
@@ -228,7 +228,7 @@ _mynewMarker = ["local", (getPos enemy), "hd_warning", "ColorRed", "Enemy infant
 
 ### setGear
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_setGear.sqf">BRM_FMK_fnc_setGear</a> - <strong>DEPRECATED</strong>: Use <a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/API-Functions#setUnitLoadout">setUnitLoadout</a>.</td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_setGear.sqf">BRM_FMK_fnc_setGear</a> - <strong>DEPRECATED</strong>: Use <a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/API-Functions#setUnitLoadout">setUnitLoadout</a>.</td></tr>
 	<tr><td colspan="2">Restores previously saved gear</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - A player object. (OBJECT)<br />
@@ -242,7 +242,7 @@ _mynewMarker = ["local", (getPos enemy), "hd_warning", "ColorRed", "Enemy infant
 
 ### showText
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_showText.sqf">BRM_FMK_fnc_showText</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_showText.sqf">BRM_FMK_fnc_showText</a></td></tr>
 	<tr><td colspan="2">Shows text in an organized and timed fashion.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		n Screens to display (ARRAY):<br />
@@ -261,7 +261,7 @@ _mynewMarker = ["local", (getPos enemy), "hd_warning", "ColorRed", "Enemy infant
 
 ### stripItems
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_stripItems.sqf">BRM_FMK_fnc_stripItems</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_stripItems.sqf">BRM_FMK_fnc_stripItems</a></td></tr>
 	<tr><td colspan="2">Remove all items from a unit object.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Unit (OBJECT)
@@ -274,7 +274,7 @@ _mynewMarker = ["local", (getPos enemy), "hd_warning", "ColorRed", "Enemy infant
 
 ### teamsExist
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_teamsExist.sqf">BRM_FMK_fnc_teamsExist</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_teamsExist.sqf">BRM_FMK_fnc_teamsExist</a></td></tr>
 	<tr><td colspan="2">Loops through to see how many sub-teams exist under your squad.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Your side + squad. (STRING)<br />
@@ -288,7 +288,7 @@ _mynewMarker = ["local", (getPos enemy), "hd_warning", "ColorRed", "Enemy infant
 
 ### unitFromName
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_unitFromName.sqf">BRM_FMK_fnc_unitFromName</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_unitFromName.sqf">BRM_FMK_fnc_unitFromName</a></td></tr>
 	<tr><td colspan="2">Gets a unit's object from its name.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Name (STRING)
@@ -301,7 +301,7 @@ _mynewMarker = ["local", (getPos enemy), "hd_warning", "ColorRed", "Enemy infant
 
 ### verboseArray
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_verboseArray.sqf">BRM_FMK_fnc_verboseArray</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_verboseArray.sqf">BRM_FMK_fnc_verboseArray</a></td></tr>
 	<tr><td colspan="2">Converts an array into an english reading format.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - Array (ARRAY)
@@ -314,7 +314,7 @@ _mynewMarker = ["local", (getPos enemy), "hd_warning", "ColorRed", "Enemy infant
 
 ### weaponAway
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/engine/api/fn_weaponAway.sqf">BRM_FMK_fnc_weaponAway</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/engine/api/fn_weaponAway.sqf">BRM_FMK_fnc_weaponAway</a></td></tr>
 	<tr><td colspan="2">The unit will put its current weapon away.</td></tr>
 	<tr><td><strong>PARAMETERS</strong></td><td>
 		0 - What unit should put the current weapon on back? (OBJECT)

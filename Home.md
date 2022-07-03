@@ -33,19 +33,19 @@ Warlords | wl
 
 3. Go to your missions folder, usually located at `%USERPROFILE%\Documents\Arma 3 - Other Profiles\PROFILENAME\missions` or `%USERPROFILE%\Documents\Arma 3\missions`, if using the default profile.
 4. Open the folder of the mission that you saved in step 2.
-5. [Download the Framework.](https://github.com/Neefay/BromA-A3-Framework-Mark3/releases/latest) and extract into the mission folder.
+5. [Download the Framework.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/releases/latest) and extract into the mission folder.
 6. Re-open the mission in the editor.
 7. That's it, have fun!
 
 ## Getting started
 
-1. [Firstly, understand how units are configured.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Units)
-2. [Learn how to configure the general settings in your Mission.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Mission-Settings)
-3. [Add some objectives.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Tasks-System)
-4. [Understand how to use DAC to spawn enemies.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/DAC-Plugin)
-5. [Customize player and enemy loadouts for extra precision.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Loadout-and-Cargo-System)
-6. [Finish it off.](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Ending-System)
+1. [Firstly, understand how units are configured.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Units)
+2. [Learn how to configure the general settings in your Mission.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Mission-Settings)
+3. [Add some objectives.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Tasks-System)
+4. [Understand how to use DAC to spawn enemies.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/DAC-Plugin)
+5. [Customize player and enemy loadouts for extra precision.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Loadout-and-Cargo-System)
+6. [Finish it off.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Ending-System)
 
 Of course, that's not all there is to learn. Check out the Pages bar to the side to get the full picture of the documentation.
 
-If you're looking to improve your mission making in a fundamental way, [feel free to check this guide out](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Mission-Design).
+If you're looking to improve your mission making in a fundamental way, [feel free to check this guide out](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Mission-Design).

@@ -4,7 +4,7 @@ _Keep in mind that the ending system is very self-sufficient and doesn't require
 
 ## Endings List
 
-Let's take a look at the default endings included at [mission\settings\endings.sqf](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/endings.sqf)
+Let's take a look at the default endings included at [mission\settings\endings.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/endings.sqf)
 
 At first, we will find the Victory ending, the default ending which will happen whenever the regular player side manages to finish a mission.
 
@@ -20,7 +20,7 @@ At first, we will find the Victory ending, the default ending which will happen 
 
 Let's break this down.
 
-* **"case victory"** refers to the name of the ending, in this case, _"victory"_. The used names can be changed in [mission/settings/mission-settings.sqf](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L138).
+* **"case victory"** refers to the name of the ending, in this case, _"victory"_. The used names can be changed in [mission/settings/mission-settings.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L138).
 * **_winningSides** contains the sides which won the mission.
 * **_losing Sides** contains those who didn't.
 * **_showStats** will determine if mission status will be shown in the ending screen.

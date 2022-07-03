@@ -15,7 +15,7 @@ Generally speaking, you shouldn't mess with an already existing Unit's name, as 
 Let's pick that apart. Every bit between an underscore has a significance.
 
 * The Unit's side. "blu", "op", "ind" and "civ" are valid.
-* Unit's group, 0 being Command. Refer to the [Mission Settings](https://github.com/Neefay/BromA-A3-Framework-Mark3/wiki/Mission-Settings#player-information) for more on that.
+* Unit's group, 0 being Command. Refer to the [Mission Settings](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Mission-Settings#player-information) for more on that.
 * The Unit's group element. 0 means the group is the "main" or "actual" one, then followed as normal.
 * The Unit's own position within the group.
 

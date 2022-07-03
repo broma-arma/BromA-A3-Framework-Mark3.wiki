@@ -12,9 +12,9 @@ Memorizing classnames for both weapons and magazines has been for a while a pret
 
 Let's take a look.
 
-As you can see, [conent_list.sqf](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/content/content-list.sqf) acts as a single file where all others are included.
+As you can see, [conent_list.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/content-list.sqf) acts as a single file where all others are included.
 
-Let's check out [vanilla_weapon_list.sqf](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/content/vanilla-weapon-list.sqf) and see what it looks like in practice.<br />
+Let's check out [vanilla_weapon_list.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/vanilla-weapon-list.sqf) and see what it looks like in practice.<br />
 For example, `_100rnd65 = "100Rnd_65x39_caseless_mag";` assigns the classname for the "6.5 mm 100Rnd Mag" into the variable `_100rnd65` which may be easily remembered when making your loadout. Weapons work in a similar fashion, with `_AK74U = ["arifle_AKS_F",_30rnd545];` putting the value for the AK74U into a variable containing both the weapon and magazine classname.
 
 These content sheets may be expanded at will, but for the most part they contain the majority of the most used content in the community, including RHS and ACE3.
@@ -23,21 +23,21 @@ These content sheets may be expanded at will, but for the most part they contain
 
 ### Configuring
 
-In the Framework's [mission/settings/mission-settings.sqf](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L33) file, the `side_a_faction`, `side_b_faction`, and `side_c_faction` specifies the loadout used by the side.
+In the Framework's [mission/settings/mission-settings.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L33) file, the `side_a_faction`, `side_b_faction`, and `side_c_faction` specifies the loadout used by the side.
 
-The available faction names can be found in the Addon's [loadouts/faction-list.sqf](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/faction-list.sqf), which also specifies the file that contains the faction's loadout. For example, the default `side_a_faction` is set to `"NATO"`. Checking the Addon's [faction-list.sqf](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/faction-list.sqf), we see that `"NATO"`'s loadout is in [`factions\nato.sqf`](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/factions/nato.sqf).
+The available faction names can be found in the Addon's [loadouts/faction-list.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/faction-list.sqf), which also specifies the file that contains the faction's loadout. For example, the default `side_a_faction` is set to `"NATO"`. Checking the Addon's [faction-list.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/faction-list.sqf), we see that `"NATO"`'s loadout is in [`factions\nato.sqf`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/factions/nato.sqf).
 
 ### Modify
 
 If a faction doesn't quite fit your needs, the Framework allows making modifications to a faction's loadout.
 
 As an example, let's say you want to use `"NATO"`, but want `_countRIFLE` to be `5`:
-1. In the Framework's [mission/settings/mission-settings.sqf](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L66), add the faction to the `modified_loadouts` array.<br />For our example, we'll add `"NATO"`: `modified_loadouts = ["NATO"];`
-2. Open the Framework's [mission/loadouts/mod-list.sqf](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/mod-list.sqf) file.
+1. In the Framework's [mission/settings/mission-settings.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L66), add the faction to the `modified_loadouts` array.<br />For our example, we'll add `"NATO"`: `modified_loadouts = ["NATO"];`
+2. Open the Framework's [mission/loadouts/mod-list.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/mod-list.sqf) file.
 3. Make a copy of the `case "TEMPLATE"` block and change `"TEMPLATE"` to the name of the faction.<br />For our example, it'd be `"NATO"`
 4. Change the file name. The name doesn't matter, however it is best to name it after the faction.<br />For our example, we'll use `nato`.
 
-[mission/loadouts/mod-list.sqf](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/mod-list.sqf):
+[mission/loadouts/mod-list.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/mod-list.sqf):
 ```sqf
 switch(_factionID) do {
     case "TEMPLATE": {
@@ -48,7 +48,7 @@ switch(_factionID) do {
     };
 };
 ```
-5. Create the file in the Framework's [factions/mods](https://github.com/Neefay/BromA-A3-Framework-Mark3/tree/master/mission/loadouts/factions/mods) directory and open it.<br />For our example, the file's name is `nato.sqf`
+5. Create the file in the Framework's [factions/mods](https://github.com/broma-arma/BromA-A3-Framework-Mark3/tree/master/mission/loadouts/factions/mods) directory and open it.<br />For our example, the file's name is `nato.sqf`
 6. In the created file, you can make modifications to the loadout.<br />For our example, we'll put `_countRIFLE  = 5;` in it.
 
 `factions/mods/nato.sqf`:
@@ -58,19 +58,19 @@ _countRIFLE = 5;
 
 ### Custom
 
-If none of the factions fit your needs, the Framework allows creating and using custom factions. If you do create a custom faction, it should be submitted to the [Addon](https://github.com/Neefay/BromA-Framework-A3-Addon/).
+If none of the factions fit your needs, the Framework allows creating and using custom factions. If you do create a custom faction, it should be submitted to the [Addon](https://github.com/broma-arma/BromA-Framework-A3-Addon/).
 
 
 read_local_loadouts_specific = [];
-[https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L50](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L50)
+[https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L50](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L50)
 read_local_cargo_specific = [];
-[https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L51](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L51)
+[https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L51](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L51)
 read_local_structure_specific = [];
-[https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L55](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L55)
+[https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L55](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L55)
 read_local_cargo = false;
-[https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L59](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L59)
+[https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L59](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L59)
 
-In order to utilize the loadout system included in the Framework, first we must create and then secondly link the _loadout sheet_ we want to utilize. Create your sheets in `mission\loadouts\factions\` and link them in [mission\loadouts\faction-list.sqf](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/faction-list.sqf)
+In order to utilize the loadout system included in the Framework, first we must create and then secondly link the _loadout sheet_ we want to utilize. Create your sheets in `mission\loadouts\factions\` and link them in [mission\loadouts\faction-list.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/faction-list.sqf)
 
 Let's take a look at the latter and understand how these are linked.
 
@@ -83,7 +83,7 @@ case "CSAT": {
 As you can see, simply attribute a name to the loadout, and then `#include` the sheet within.
 
 
-A template faction is included in the Framework: [mission/loadouts/factions/template.sqf](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/factions/template.sqf)
+A template faction is included in the Framework: [mission/loadouts/factions/template.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/factions/template.sqf)
 Make a copy of it and rename it according to the faction your creating, preferably shortened. For instance, if your faction is "Private Military Contractor": `pmc.sqf`.
 
 Clocking about 200 lines, at first the loadout sheets might appear to be bloated and cluttered, but consider how many classes and units are fully supported, with AGM, ACE3 and even vanilla medical systems integrated, hopefully you'll understand how truly efficient it really is.
@@ -103,11 +103,11 @@ Each sheet is divided into **7** parts:
 * **_factionID** - Shortened version of the faction's name, preferably the same as the filename uppercased. E.g. `"PMC"`
 * **_factionName** - Name of the faction. E.g. `"Private Military Contractor"`
 * **_factionStructure** - ID of the [structure](#structures) that the faction uses.
-* **_factionCallsigns** - Array of group callsigns. Default options are [`_defaultCallsignBLUFOR`](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L111), [`_defaultCallsignOPFOR`](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L117), and [`_defaultCallsignINDFOR`](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L123).
+* **_factionCallsigns** - Array of group callsigns. Default options are [`_defaultCallsignBLUFOR`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L111), [`_defaultCallsignOPFOR`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L117), and [`_defaultCallsignINDFOR`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L123).
 * **_defaultSide** - The faction's side alignment, important for radios and some other things.
-* **_defaultVoice** - Voices spoken by the faction, supporting multiple. Check the available ones [here](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
-* **_defaultFace** - Faces and skins in your faction. Check the available ones in [here](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
-* **_defaultName** - Names. Check the available ones in [here](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
+* **_defaultVoice** - Voices spoken by the faction, supporting multiple. Check the available ones [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
+* **_defaultFace** - Faces and skins in your faction. Check the available ones in [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
+* **_defaultName** - Names. Check the available ones in [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
 * **_defaultInsignia** - Which insignia or patch will the faction wear? Note: medics will by default wear the red cross patch.
 * **_defaultColor** - The color of the faction. The color is a [CfgMarkerColors](https://community.bistudio.com/wiki/Arma_3_CfgMarkerColors#CfgMarkerColors) color, without the "Color" prefix. E.g. "red", "khaki", "green", etc.
 * **_factionSkill** - Ignore, unused.
@@ -135,13 +135,13 @@ Determines the amount of medical supplies the faction's medics and regular units
 
 This section allows you to customize the uniforms and clothes worn by the units, divided by _HEAD_, _UNIFORM_, _VEST_, and _BACKPACK_. Same deal as before: for each class you may set it to be unique or just use it some other already defined value, like `_commonVEST`.
 
-A very common pattern is to make an array with possible uniforms, and then select them randomly through `_randomHEAD = selectRandom _headsLIST;`, as seen in the [Mujahideen](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/factions/mujahideen.sqf) loadout.
+A very common pattern is to make an array with possible uniforms, and then select them randomly through `_randomHEAD = selectRandom _headsLIST;`, as seen in the [Mujahideen](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/factions/mujahideen.sqf) loadout.
 
 Support for the HMG and tripods also included.
 
 ## Structures
 
-Let's go over [mujahideen.sqf](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/factions/mujahideen.sqf).
+Let's go over [mujahideen.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/factions/mujahideen.sqf).
 
 Clocking about 200 lines, at first the loadout sheets might appear to be bloated and cluttered, but consider how many classes and units are fully supported, with AGM, ACE3 and even vanilla medical systems integrated, hopefully you'll understand how truly efficient it really is.
 
@@ -167,7 +167,7 @@ Just the regular stuff: adds SR radios, maps, earplugs, etc.
 
 ### Configuring
 
-Let's open [cargo-list.sqf](https://github.com/Neefay/BromA-Framework-A3-Addon/blob/master/loadouts/cargo-list.sqf). From the get go, it's already kinda obvious what's going on: each case represents a different kind of loadout you can add to your cargo - such as "medical" and "ammo" - with different equipment and gear.
+Let's open [cargo-list.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/cargo-list.sqf). From the get go, it's already kinda obvious what's going on: each case represents a different kind of loadout you can add to your cargo - such as "medical" and "ammo" - with different equipment and gear.
 
 ```sqf
 [[_object,"magazine",
@@ -194,7 +194,7 @@ Feel free to play around and add your own loadout cases as your mission demands.
 
 ### Usage
 
-In order to use the cargo system, we'll be utilizing the function [BRM_fnc_assignCargo](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/fn_assignCargo.sqf), with the following parameters:
+In order to use the cargo system, we'll be utilizing the function [BRM_fnc_assignCargo](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/fn_assignCargo.sqf), with the following parameters:
 
 1. The object where the cargo will go. `this` or `_myBox`
 2. Faction the object belongs to. Apart from the faction name, `"opfor"`, `"blufor"`, etc. may also be utilized.

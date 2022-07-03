@@ -77,9 +77,9 @@ Option     | Description                                    | Aliases
 "opfor"    | The OPFOR (Opposing Forces) side.              | "redfor", "east"
 "indfor"   | The INDFOR (Independent Forces/Guerilla) side. | "independent", "resistance", "guerilla", "guer"
 "civilian" | The civilian side.                             | "civilians", "civies", "civ"
-"side_a"   | [side_a_side](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L75) | "friendly"
-"side_b"   | [side_b_side](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L80) | "enemy"
-"side_c"   | [side_c_side](https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L89) | "neutral"
+"side_a"   | [side_a_side](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L75) | "friendly"
+"side_b"   | [side_b_side](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L80) | "enemy"
+"side_c"   | [side_c_side](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L89) | "neutral"
 
 ### 3.6 Zone name
 

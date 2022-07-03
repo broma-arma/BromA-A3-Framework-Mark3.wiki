@@ -6,7 +6,7 @@ If you're new to Event Handlers, [read this page in the BI Wiki](https://communi
 
 ### init
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/custom-scripts/init.sqf">mission/custom-scripts/init.sqf</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/custom-scripts/init.sqf">mission/custom-scripts/init.sqf</a></td></tr>
 	<tr><td colspan="2">This script will be run for both the server and players.</td></tr>
 	<tr><td><strong>Default</strong></td><td>Nothing.</td></tr>
 </table>
@@ -15,7 +15,7 @@ If you're new to Event Handlers, [read this page in the BI Wiki](https://communi
 
 ### initPlayer
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/custom-scripts/initPlayer.sqf">mission/custom-scripts/initPlayer.sqf</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/custom-scripts/initPlayer.sqf">mission/custom-scripts/initPlayer.sqf</a></td></tr>
 	<tr><td colspan="2">This script will be run only for the Players.</td></tr>
 	<tr><td><strong>Default</strong></td><td>Nothing.</td></tr>
 </table>
@@ -24,7 +24,7 @@ If you're new to Event Handlers, [read this page in the BI Wiki](https://communi
 
 ### initServer
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/mission/custom-scripts/initServer.sqf">mission/custom-scripts/initServer.sqf</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/custom-scripts/initServer.sqf">mission/custom-scripts/initServer.sqf</a></td></tr>
 	<tr><td colspan="2">This script will be run only for the Server.</td></tr>
 	<tr><td><strong>Default</strong></td><td>Nothing.</td></tr>
 </table>
@@ -33,7 +33,7 @@ If you're new to Event Handlers, [read this page in the BI Wiki](https://communi
 
 ### onAIKilled
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_onAIKilled.sqf">framework/engine/events/fn_onAIKilled.sqf</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_onAIKilled.sqf">framework/engine/events/fn_onAIKilled.sqf</a></td></tr>
 	<tr><td colspan="2">Executes whenever an AI unit is killed.</td></tr>
 	<tr><td><strong>Default</strong></td><td>Spawns script for body removal and adds a point to the killing side.</td></tr>
 </table>
@@ -42,7 +42,7 @@ If you're new to Event Handlers, [read this page in the BI Wiki](https://communi
 
 ### initAI
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_initAI.sqf">framework/engine/events/fn_initAI.sqf</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_initAI.sqf">framework/engine/events/fn_initAI.sqf</a></td></tr>
 	<tr><td colspan="2">Initializes all relevant scripts to AI spawned.</td></tr>
 	<tr><td><strong>Default</strong></td><td>Assigns the proper mission gear.<br />
 Adds Event Handlers.<br />
@@ -54,7 +54,7 @@ Assigns the unit as "loaded".</td></tr>
 
 ### initPlayer
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_initPlayer.sqf">framework/engine/events/fn_initPlayer.sqf</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_initPlayer.sqf">framework/engine/events/fn_initPlayer.sqf</a></td></tr>
 	<tr><td colspan="2">Initializes all relevant scripts to players who join the mission.</td></tr>
 	<tr><td><strong>Default</strong></td><td>Logs players joining.<br />
 Assigns JIP status.<br />
@@ -72,7 +72,7 @@ Assigns the unit as "loaded".</td></tr>
 
 ### initSpectator
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_initSpectator.sqf">framework/engine/events/fn_initSpectator.sqf</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_initSpectator.sqf">framework/engine/events/fn_initSpectator.sqf</a></td></tr>
 	<tr><td colspan="2">Initializes all units who slot as Spectators.</td></tr>
 	<tr><td><strong>Default</strong></td><td>Initializes the relevant spectator mode of preference.</td></tr>
 </table>
@@ -81,7 +81,7 @@ Assigns the unit as "loaded".</td></tr>
 
 ### onPlayerKilled
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_onPlayerKilled.sqf">framework/engine/events/fn_onPlayerKilled.sqf</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_onPlayerKilled.sqf">framework/engine/events/fn_onPlayerKilled.sqf</a></td></tr>
 	<tr><td colspan="2">Executes whenever a player unit is killed.</td></tr>
 	<tr><td><strong>Default</strong></td><td>Adds a point to the killing side.</td></tr>
 </table>
@@ -90,7 +90,7 @@ Assigns the unit as "loaded".</td></tr>
 
 ### onPlayerRespawn
 <table>
-	<tr><td colspan="2"><a href="https://github.com/Neefay/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_onPlayerRespawn.sqf">framework/engine/events/fn_onPlayerRespawn.sqf</a></td></tr>
+	<tr><td colspan="2"><a href="https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/framework/engine/events/fn_onPlayerRespawn.sqf">framework/engine/events/fn_onPlayerRespawn.sqf</a></td></tr>
 	<tr><td colspan="2">Executes whenever a player respawns.</td></tr>
 	<tr><td><strong>Default</strong></td><td>Nothing.</td></tr>
 </table>
