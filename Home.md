@@ -41,7 +41,7 @@ Warlords | wl
 
 1. [Firstly, understand how units are configured.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Units)
 2. [Learn how to configure the general settings in your Mission.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Mission-Settings)
-3. [Add some objectives.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Tasks-System)
+3. [Add some objectives.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Tasks)
 4. [Understand how to use DAC to spawn enemies.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/DAC-Plugin)
 5. [Customize player and enemy loadouts for extra precision.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Loadout-and-Cargo-System)
 6. [Finish it off.](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Ending-System)
