@@ -6,7 +6,7 @@ Working with DAC can be confusing and painful, especially considering the vast a
 
 The mission_AI.sqf file, located in "mission\objectives\", is the main file behind the whole area generation process. Upon opening the file, you will be greeted by a comment on top of the page, two lines designated:
 
-`1. "if ("spawn_ai" in usedPlugins)..."`
+`1. "if ("spawn_ai" in usedPlugins)..."`<br/>
 `2. "if ("dac_plugin" in usedPlugins)..."`
 
 The former line controls the AI spawning script, which will be detailed in a future document. We will instead work with the latter line.
@@ -19,18 +19,53 @@ The line above works as follows:
 
 `"BRM_DAC_fnc_new"` is the function that we will call after setting the parameters for said DAC zone. This, essentially, executes the text recognition function in the script folder, reads through all the text, and creates a functional DAC zone with the parameters given by the user.
 
-### 2. dictionary.sqf
+### 2. Dictionary
 
-Before trying anything in the mission_AI.sqf, we must first learn how the text-recognition function handles parameters. Opening the file dictionary.sqf located in (\plugins\dac_plugin\functions\includes\) will give us lines with classes indicating aliases for team sides `(OPFOR/BLUFOR/INDEPENDENT/CIVILIAN)`, zone types `(INFANTRY/VEHICLES/TANKS/AIRCRAFT/ALL)`, skill of units in said zone `(EASY/STEALTH/NORMAL/HARD)`, size of the groups inside of the zone `(GROUP/FIRE-TEAM/SECTION/SQUAD)` and size `(MINISCULE/SMALL/MEDIUM/LARGE/HUGE)`.
+Before trying anything in the mission_AI.sqf, we must first learn how the text-recognition function handles parameters.
+Correct usage of words will lead to success towards generating DAC zones using the framework's automated script.
 
-There is also a class for words that the text processing function will ignore. Words listed in the _ignoredWords class will be completely set aside by the text processor. Correct usage of words listed in this file will lead to success towards generating DAC zones using the framework's automated script.
+Usable words and aliases are listed below:
+
+#### Ignored
+These words are ignored by the text processing function.
+
+`hey`, `please`, `a`, `an`, `with`, `also`, `and`, `but`, `however`, `of`, `amounts`, `amount`, `named`, `called`,
+`respawns`, `respawn`, `reinforcements`, `supporting`, `assisting`, `helping`, `in`, `on`, `network`, `id`
+
+#### Team sides
+* `blufor`, `west`
+* `opfor`, `redfor`, `east`
+* `independent`, `resistance`, `indfor`, `guerilla`, `guer`
+* `civilian`, `civilians`, `civies`, `civ`
+
+#### Zone types
+* `infantry`, `units`, `soldiers`
+* `vehicles`, `technicals`, `lavs`
+* `tanks`, `armor`
+* `aircrafts`, `helicopters`
+* `all`, `both`, `combined-arms`, `everything`
+
+#### Skill of units in said zone
+* `easy`, `rookie`, `amateur`, `novice`, `stupid`, `dumb`
+* `normal`, `average`, `decent`, `trained`
+* `stealth`, `stealthy`, `silent`, `cowardly`
+* `hard`, `elite`, `professional`, `smart`
+
+#### Size of the groups inside of the zone
+* `group`, `groups`, `unit`, `units`, `team`, `teams`
+* `fire-team`, `fire-teams`
+* `section`, `sections`
+* `squad`, `squads`
+
+[Source](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/plugins/dac_plugin/functions/includes/dictionary.sqf)
 
 ### 3. Working with the script
 
-As we said before, the text-processor will ignore any words listed in the _ignoredWords class listed in the dictionary.sqf. The bare parameters the text-processor will require for a zone to be generated are as follows:
+As was said before, the text-processor will ignore any of the [ignored](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/DAC-Plugin#ignored) words.
+The bare parameters the text-processor will require for a zone to be generated are as follows:
 
 - Trigger initialization
-- Activation (activated/automatic/deactivated)
+- Activation
 - Difficulty
 - Loadout
 - Affiliation
@@ -53,19 +88,24 @@ activated - Zone AI will spawn when a player is within its activation radius, wh
 
 Option     | Description
 ----------:| -----------
-"automatic"   | Broken, avoid using.
-"activated"   | Zone AI will spawn at mission start. This is best used for main objectives and enemy zones close to the player HQ, but be aware that more activated zones means more AI and hence less frames.
-"deactivated" | Zone AI will never spawn. This an advanced option and will require manually activating the zone.
+`automatic`   | Broken, avoid using.
+`activated`   | Zone AI will spawn at mission start. This is best used for main objectives and enemy zones close to the player HQ, but be aware that more activated zones means more AI and hence less frames.
+`deactivated` | Zone AI will never spawn. This an advanced option and will require manually activating the zone.
 
 ### 3.3 Difficulty
 
-Difficulty of a zone can be defined in four ways. EASY, STEALTH, NORMAL, or HARD. It's up to the mission maker to figure out the difficulty of each zone, however the opposing faction and the distance away from the players should be taken into consideration.
+Difficulty of a zone can be defined in four ways: `easy`, `normal`, `hard`, or `stealth`.
+Though you are free to choose the difficulty, it is recommended to use `normal`.
+If you do decide to use a different difficulty, you'll need to also take into consideration the opposing faction and the distance away from the players.
 
-'STEALTH' is a special parameter that will command the units inside of the DAC zone to move with more caution. They will be prone or have a reduced silhouette profile most of the time and will have a more restricted ROE than any other zones. 
+`stealth` is a special parameter that will command the units inside of the DAC zone to move with more caution. They will be prone or have a reduced silhouette profile most of the time and will have a more restricted ROE than any other zones. 
 
 ### 3.4 Loadout
 
-Loadouts defined in the faction_list.sqf folder located at (\mission\loadouts) will be the parameters designated for this section. 'DEFAULT' will give the units inside of the zone their vanilla side loadout, while 'SPRG', 'MOLATION', 'FIA', 'TKMILITIA' or any other factions listed in said file will give the units inside of the zone the equipment listed in their respective loadout file.
+Option     | Description               
+----------:| --------------------------
+`default`  | Framework faction loadout.
+`vanilla`  | Vanilla loadout.
 
 ### 3.5 Affiliation
 
@@ -73,51 +113,67 @@ This parameter defines the side of the spawned units.
 
 Option     | Description                                    | Aliases
 ----------:| ---------------------------------------------- | -------
-"blufor"   | The BLUFOR (Blue Forces) side.                 | "west"
-"opfor"    | The OPFOR (Opposing Forces) side.              | "redfor", "east"
-"indfor"   | The INDFOR (Independent Forces/Guerilla) side. | "independent", "resistance", "guerilla", "guer"
-"civilian" | The civilian side.                             | "civilians", "civies", "civ"
-"side_a"   | [side_a_side](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L75) | "friendly"
-"side_b"   | [side_b_side](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L80) | "enemy"
-"side_c"   | [side_c_side](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L89) | "neutral"
+`blufor`   | The BLUFOR (Blue Forces) side.                 | `west`
+`opfor`    | The OPFOR (Opposing Forces) side.              | `redfor`, `east`
+`indfor`   | The INDFOR (Independent Forces/Guerilla) side. | `independent`, `resistance`, `guerilla`, `guer`
+`civilian` | The civilian side.                             | `civilians`, `civies`, `civ`
+`side_a`   | [side_a_side](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L75) | `friendly`
+`side_b`   | [side_b_side](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L80) | `enemy`
+`side_c`   | [side_c_side](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/4df35471d7a06a59a3390b0838b5df9589d0c6bd/mission/settings/mission-settings.sqf#L89) | `neutral`
 
 ### 3.6 Zone name
 
-This parameter can be customized by the mission maker by using 'named X', or written to be randomized. 'named anything'. The zone name will be listed in the DAC initialization script at the start of each mission: keep in mind that, if you choose to make zones randomized, they will be randomized EACH time the mission is played, not only once.
+This parameter can be customized by the mission maker by using `named X`, or written to be randomized, `named random`.
+The zone name will be listed in the DAC initialization script at the start of each mission:
+keep in mind that, if you choose to make zones randomized, they will be randomized EACH time the mission is played, not only once.
 
 ### 3.7 Network
 
-The network parameter works with numbers. Any number from 1 to infinite will designate a specific network number. Zones with the same network number will be linked to and will support eachother within DAC's working functions. This parameter, like the zone name, can also be randomized.
+The network parameter works with numbers. Any number from 1 to infinite will designate a specific network number.
+Zones with the same network number will be linked to and will support eachother within DAC's working functions. This parameter, like the zone name, can also be randomized.
 
 ### 3.8 Group quantity
 
 The group quantity, alike the network parameter, will be measured in numbers. Sentences like '3 groups', '2 fire-teams', '4 squads', and the like will be accepted by the text processor.
 
 **Infantry, Wheeled, Helicopter**:
-- TIER1 (group, groups, unit, units, team, teams): 2 - 4 units
-- TIER2 (fire-team, fire-teams): 3 - 6 units
-- TIER3 (section, sections): 4 - 8 units
-- TIER4 (squad, squads): 6 - 12 units
+Units  | Aliases
+------:| -------
+2 - 4  | `group`, `groups`, `unit`, `units`, `team`, `teams`
+3 - 6  | `fire-team`, `fire-teams`
+4 - 8  | `section`, `sections`
+6 - 12 | `squad`, `squads`
 
 **Tracked**:
-- TIER1 (group, groups, unit, units, team, teams): 1 unit
-- TIER2 (fire-team, fire-teams): 1 - 2 units
-- TIER3 (section, sections): 1 - 3 units
-- TIER4 (squad, squads): 2 - 4 units
+Units | Aliases
+-----:| -------
+1     | `group`, `groups`, `unit`, `units`, `team`, `teams`
+1 - 2 | `fire-team`, `fire-teams`
+1 - 3 | `section`, `sections`
+2 - 4 | `squad`, `squads`
 
 ### 3.9 Group class
 
-The class of the group, as we defined previously, can be either infantry, vehicles (wheeled), armored (tracked), air-based or combined. Refer to the dictionary.sqf file for codewords linked to each class.
+The class of the group, as we defined previously, can be one of the following:
 
+Description        | Aliases
+------------------:| -------
+Infantry           | `infantry`, `units`, `soldiers`
+Vehicles (Wheeled) | `vehicles`, `technicals`, `lavs`
+Armored (Tracked)  | `tanks`, `armor`
+Air-based          | `aircrafts`, `helicopters`
+Combined           | `all`, `both`, `combined-arms`, `everything`
 
 ### 4 Examples
 
-    "[trg1, "Create an activated easy default enemy zone named anything on network random, with 1 squad of infantry."] spawn BRM_DAC_fnc_new;"
+```sqf
+[trg1, "Create an activated easy default enemy zone named random on network random, with 1 squad of infantry."] spawn BRM_DAC_fnc_new;
+```
 
-As you can see, the sentence has all of the elements defined previously. This line will tell the text-processing function to create an activated, easy difficulty, default loadout, enemy affiliated zone with a random name 'DACZone#', a random network '#', and one squad of infantry on the surroundings of trigger 'trg1'. The 'spawn BRM_DAC_fnc_new;' at the end of the line will call the text-processor to sweep through the sentence, eliminate irrelevant clutter and process the information to the zone creator, which will put everything in DAC's parameters.
+As you can see, the sentence has all of the elements defined previously. This line will tell the text-processing function to create an activated, easy difficulty, default loadout, enemy affiliated zone with a random name `DACZone#`, a random network `#`, and one squad of infantry on the surroundings of trigger `trg1`. The `spawn BRM_DAC_fnc_new;` at the end of the line will call the text-processor to sweep through the sentence, eliminate irrelevant clutter and process the information to the zone creator, which will put everything in DAC's parameters.
 
-    "[op1, "Create an automatic hard TKMILITIA enemy zone named zone1 on network 1, with 2 squads of infantry, 2 fire-teams of vehicles and 1 group of armor."] spawn BRM_DAC_fnc_new;"
+```sqf
+[op1, "Create an automatic hard TKMILITIA enemy zone named zone1 on network 1, with 2 squads of infantry, 2 fire-teams of vehicles and 1 group of armor."] spawn BRM_DAC_fnc_new;"
+```
 
-This sentence, in change, will create an automatically-activated, hard difficulty, loadout relative to what is written in TKMILITIA.sqf, enemy affilated zone named 'zone1', on network 1 with two squads of infantry, two fire-teams of vehicles, and 1 group of armor.
-
------------------------------------------------------------------------------
+This sentence, in change, will create an automatically-activated, hard difficulty, loadout relative to what is written in TKMILITIA.sqf, enemy affilated zone named `zone1`, on network 1 with two squads of infantry, two fire-teams of vehicles, and 1 group of armor.
