@@ -39,7 +39,7 @@ Variable Name | Callsign     | Role
 `blu_1_1_3`   | Alpha 1'3    | Rifleman (AT)
 `blu_1_1_4`   | Alpha 1'4    | Autorifleman
 `blu_2_0_1`   | Bravo Actual | Squad Leader
-`op_0_1_2`    | Godfather '2 | RTO
+`op_0_0_2`    | Godfather '2 | RTO
 
 ### Init Line
 
