@@ -4,7 +4,7 @@ Units are one of the most important parts of a mission, since there is no way to
 
 ## Parameters
 
-Open the mission in the editor and open the attributes of any given playable unit, _indicated by a circle around their icon_.
+Open the mission in the editor and open the attributes of any given playable unit, indicated by a circle around their icon.
 
 ### Variable Name
 
