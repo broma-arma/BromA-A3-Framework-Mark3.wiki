@@ -134,10 +134,10 @@ Variable                  | Description
 `_commonSMG`              | Used by Helicopter Pilot, Helicopter Crew, and Crewman.
 `_commonGL`               | Dedicated Grenade Launcher, used by Grenadier and Team Leader.
 **Secondary Weapon**      | 
-`_commonAT`               | Secondary weapon, Light Anti-Tank (LAT), commonly disposable, used by most roles.
-`_specAT`                 | Secondary weapon, Medium Anti-Tank (MAT), used by Rifleman (AT) and Recon Scout (AT).
-`_weaponsAA`              | Secondary weapon, used by Missile Specialist (AA).
-`_weaponsAT`              | Secondary weapon, Heavy Anti-Tank (HAT), used by Missile Specialist (AT).
+`_commonAT`               | Light Anti-Tank (LAT), commonly disposable, used by most roles.
+`_specAT`                 | Medium Anti-Tank (MAT), used by Rifleman (AT) and Recon Scout (AT).
+`_weaponsAA`              | used by Missile Specialist (AA).
+`_weaponsAT`              | Heavy Anti-Tank (HAT), used by Missile Specialist (AT).
 **Handgun**               | 
 `_commonPistol`           | Used by Officer, Squad Leader, Team Leader, Recon Team Leader, and Pilot.
 **Attachments**           | 
