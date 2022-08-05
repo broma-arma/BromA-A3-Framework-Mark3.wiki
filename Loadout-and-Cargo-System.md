@@ -100,32 +100,91 @@ Each sheet is divided into **7** parts:
 
 #### Faction Info
 
-* **_factionID** - Shortened version of the faction's name, preferably the same as the filename uppercased. E.g. `"PMC"`
-* **_factionName** - Name of the faction. E.g. `"Private Military Contractor"`
-* **_factionStructure** - ID of the [structure](#structures) that the faction uses.
-* **_factionCallsigns** - Array of group callsigns. Default options are [`_defaultCallsignBLUFOR`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L111), [`_defaultCallsignOPFOR`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L117), and [`_defaultCallsignINDFOR`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/includes/private-variables.sqf#L123).
-* **_defaultSide** - The faction's side alignment, important for radios and some other things.
-* **_defaultVoice** - Voices spoken by the faction, supporting multiple. Check the available ones [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
-* **_defaultFace** - Faces and skins in your faction. Check the available ones in [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
-* **_defaultName** - Names. Check the available ones in [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
-* **_defaultInsignia** - Which insignia or patch will the faction wear? Note: medics will by default wear the red cross patch.
-* **_defaultColor** - The color of the faction. The color is a [CfgMarkerColors](https://community.bistudio.com/wiki/Arma_3_CfgMarkerColors#CfgMarkerColors) color, without the "Color" prefix. E.g. "red", "khaki", "green", etc.
-* **_factionSkill** - Ignore, unused.
+Variable            | Description
+-------------------:|------------
+`_factionID`        | Shortened version of the faction's name, preferably the same as the filename uppercased. E.g. `"PMC"`
+`_factionName`      | Name of the faction. E.g. `"Private Military Contractor"`
+`_factionStructure` | ID of the [structure](#structures) that the faction uses.
+`_factionCallsigns` | Array of group callsigns. Default options are [`_defaultCallsignBLUFOR`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/4a562b658158321dc6b36c0916112ce89706c961/loadouts/includes/private-variables.sqf#L123), [`_defaultCallsignOPFOR`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/4a562b658158321dc6b36c0916112ce89706c961/loadouts/includes/private-variables.sqf#L129), and [`_defaultCallsignINDFOR`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/4a562b658158321dc6b36c0916112ce89706c961/loadouts/includes/private-variables.sqf#L135).
+`_defaultSide`      | The faction's side alignment, important for radios and some other things.
+`_defaultVoice`     | Voices spoken by the faction, supporting multiple. Check the available ones [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
+`_defaultFace`      | Faces and skins in your faction. Check the available ones in [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
+`_defaultName`      | Names. Check the available ones in [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/content/broma-people-list.sqf).
+`_defaultInsignia`  | Which insignia or patch will the faction wear? Note: medics will by default wear the red cross patch.
+`_defaultColor`     | The color of the faction. The color is a [CfgMarkerColors](https://community.bistudio.com/wiki/Arma_3:_CfgMarkerColors#Marker_Color_Classes) color, without the "Color" prefix. E.g. "red", "khaki", "green", etc.
+`_factionSkill`     | Ignore, unused.
 
 ##### Weapons
 
-* **_commonRIFLE** / **_commonPISTOL** / **_commonMG** / **_commonX** - A peculiarity of the Framework loadout system, this system allows you to determine weapons which will be shared across all other classes.<br />
-Suppose in your loadout you have a Rifleman, an RTO, an Explosives Specialist, and a Medic. Usually, these classes just use a regular rifle, let's say an AKM. But what if we want to change that to a more modern AK-74? Instead of going through every single one of them, we can simply change their `_commonRIFLE` value to `_AK74M` and everything - ammo included - will fall in place.
-* **_commonAT** - Anti-tank weapon carried by infantry.
-* **_specAT** - Anti-tank weapon carried by specialists.
-* **_commonRCO** / **_commonCCO** / **_commonMAGNIFIED** / **_commonSUPPRESSOR** / **_commonPISTOLSUPPRESSOR** - Weapon attachments.
-* **_NVG** - Night Vision Goggles, may be left out empty.
+`_commonX`<br />
+A peculiarity of the Framework loadout system, this system allows you to determine weapons which will be shared across all other classes.<br />
+For instance, simply setting `_commonRIFLE` to `_AK74` could change the rifle used by the Rifleman, RTO, Explosives Specialist, Medic, and potentially others to the AK-74.
+
+_Note: Listed roles in the following may be inaccurate and can vary depending on the Faction's Structure._
+Variable                  | Description
+-------------------------:|------------
+**Primary Weapon**        | 
+`_commonRIFLE`            | Used by most roles.
+`_commonRIFLEGL`          | Weapon with an underbarrel launcher, used by Grenadier and Team Leader.
+`_reconRIFLE`             | Used by Recon roles.
+`_commonAR`               | Used by Autorifleman.
+`_commonMG`               | Used by Heavy Gunner.
+`_commonMarksman`         | Used by Marksman, Recon Marksman, and Sharpshooter.
+`_commonSniper`           | Used by Sniper.
+`_commonSMG`              | Used by Helicopter Pilot, Helicopter Crew, and Crewman.
+`_commonGL`               | Dedicated Grenade Launcher, used by Grenadier and Team Leader.
+**Secondary Weapon**      | 
+`_commonAT`               | Secondary weapon, Light Anti-Tank (LAT), commonly disposable, used by most roles.
+`_specAT`                 | Secondary weapon, Medium Anti-Tank (MAT), used by Rifleman (AT) and Recon Scout (AT).
+`_weaponsAA`              | Secondary weapon, used by Missile Specialist (AA).
+`_weaponsAT`              | Secondary weapon, Heavy Anti-Tank (HAT), used by Missile Specialist (AT).
+**Handgun**               | 
+`_commonPistol`           | Used by Officer, Squad Leader, Team Leader, Recon Team Leader, and Pilot.
+**Attachments**           | 
+`_commonRCO`              | Rifle Combat Optic, commonly a medium range sight like an ACOG, used mostly by leading elements, but varies heavily per Structure.
+`_commonCCO`              | Close Combat Optic, commonly a short range sight like a Red Dot, used mostly by leading elements, but varies heavily per Structure.
+`_commonEOT`              | Same as `_commonCCO`, but used as an alternative CCO, like a Holographic, used in some Structures.
+`_commonMAGNIFIED`        | Sight used by Sniper.
+`_marksmanSCOPE`          | Sight used by Marksman.
+`_specATSCOPE`            | Sight on the `_specAT` weapon.
+`_commonSUPPRESSOR`       | Suppressor used by Recon roles.
+`_commonPISTOLSUPPRESSOR` | Handgun Suppressor used by Recon Team Leader.
+`_commonRAIL`             | Rail attachment used by most roles, only in "HIGH-TIER" or "US_STRUCTURE" Structure.
+`_commonBIPOD`            | Bipod attachment used by most roles, only in "HIGH-TIER" or "US_STRUCTURE" Structure.
+`_rifleSCOPE`             | Sight on the `_commonRIFLE` weapon, only in "HIGH-TIER" or "US_STRUCTURE" Structure.
+`_mgSCOPE`                | Sight on the `_commonAR` weapon, only in "HIGH-TIER" or "US_STRUCTURE" Structure.
+`_reconSCOPE`             | Sight used by Recon roles.
 
 ##### Ammo Count
 
-* **_countX** - Determines the amount of magazines for the determined weapon.
-* **_countXLOW** - Same as above but for units with low carry capacity.
-* **_countXCARGO** - How many magazines will be included in the faction's cargo supplies.
+Variable               | Description
+----------------------:|------------
+**_countX**            | Determines the amount of magazines for the relevant weapon.
+`_countRifle`          | Also used for weapons that don't have a dedicated count variable, like `_reconRIFLE` or `_commonMARKSMAN`.
+`_countRifleLOW`       | Same as `_countRifle`, but for units with low carry capacity, like medics, crewman, or weapon assistants.
+`_countTracerRIFLE`    | Tracer magazines given to Squad Leader, Team Leader, Recon Team Leader, Rifleman, Autorifleman, Marksman, and Recon Marksman.
+`_count40mm`           | 40mm count for the `_commonRIFLEGL` or `_commonGL`.
+`_countPISTOL`         | 
+`_countAR`             | 
+`_countMG`             | 
+`_countTracerMG`       | 
+`_countSniper`         | 
+`_countAT`             | 
+`_countWeaponsAA`      | 
+`_countWeaponsAT`      | 
+`_countGRENADES`       | 
+**_countXCARGO**       | How many magazines will be included in the faction's cargo supplies.
+`_countRifleCARGO`     | 
+`_count40mmCARGO`      | 
+`_countPistolCARGO`    | 
+`_countArCARGO`        | 
+`_countMgCARGO`        | 
+`_countSniperCARGO`    | 
+`_countATCARGO`        | 
+`_countSpecATCARGO`    | 
+`_countWeaponsAACARGO` | 
+`_countWeaponsATCARGO` | 
+`_countGrenadesCARGO`  | 
 
 ##### Medical Supplies
 
