@@ -60,43 +60,36 @@ _countRIFLE = 5;
 
 If none of the factions fit your needs, the Framework allows creating and using custom factions. If you do create a custom faction, it should be submitted to the [Addon](https://github.com/broma-arma/BromA-Framework-A3-Addon/).
 
-
-read_local_loadouts_specific = [];
-[https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L50](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L50)
-read_local_cargo_specific = [];
-[https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L51](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L51)
-read_local_structure_specific = [];
-[https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L55](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L55)
-read_local_cargo = false;
-[https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L59](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L59)
-
-In order to utilize the loadout system included in the Framework, first we must create and then secondly link the _loadout sheet_ we want to utilize. Create your sheets in `mission\loadouts\factions\` and link them in [mission\loadouts\faction-list.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/faction-list.sqf)
-
-Let's take a look at the latter and understand how these are linked.
-
+1. Create a copy of the template faction file: `mission\loadouts\factions\template.sqf`
+2. Rename the copy according to the faction you're creating, preferably shortened. For instance, if your faction is "Private Military Contractor": `pmc.sqf`.
+3. Open `mission\loadouts\faction-list.sqf`.
+4. Add the following after the `switch (toUpper(_faction)) do {`:
 ```sqf
-case "CSAT": {
-	#include "factions\csat.sqf"
+case "PMC": {
+	#include "factions\pmc.sqf"
 };
 ```
+5. Change `pmc.sqf` to the name of the file you created in step 2.
+6. Change `"PMC"` to the uppercased name of the same file, without the extension. This is your Faction ID and will be referenced to later.
+7. Open `mission\settings\mission-settings.sqf`
+8. Find `read_local_loadouts_specific` and add your Faction ID to the array. E.g. `"PMC"`.
+9. Repeat step 8, but for `read_local_cargo_specific `.
+10. Open the file you created in step 2.
 
-As you can see, simply attribute a name to the loadout, and then `#include` the sheet within.
+Clocking about 200 lines, at first the loadout sheets might appear to be bloated and cluttered, but consider how many classes and units are fully supported, with ACE3 and even vanilla medical systems integrated, hopefully you'll understand how truly efficient it really is.
 
+Each sheet consists of the following sections:
 
-A template faction is included in the Framework: [mission/loadouts/factions/template.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/factions/template.sqf)
-Make a copy of it and rename it according to the faction your creating, preferably shortened. For instance, if your faction is "Private Military Contractor": `pmc.sqf`.
-
-Clocking about 200 lines, at first the loadout sheets might appear to be bloated and cluttered, but consider how many classes and units are fully supported, with AGM, ACE3 and even vanilla medical systems integrated, hopefully you'll understand how truly efficient it really is.
-
-Each sheet is divided into **7** parts:
-
-1. **Faction Info** - determines details about the faction itself.
-2. **Weapons** - weapons utilized by the faction.
-3. **Ammo Count** - how much ammo will the faction have.
-4. **Medical Supplies** - amount of meds the units and medics will have.
-5. **Uniforms** - the dressing gear utilized by the faction.
-8. **Vehicles** - vehicles of the faction, used by DAC and [Dynamic Vehicle Markers](#TODO)
-9. **Objects** - objects used to create a DAC camp
+Section                             | Description
+-----------------------------------:|------------
+[Info](#faction-info)               | Determines details about the faction itself.
+[Weapons](#weapons)                 | Weapons utilized by the faction.
+[Ammo Count](#ammo-count)           | How much ammo will the faction have.
+[Medical](#medical)                 | Amount of meds the units and medics will have.
+[Uniforms](#uniforms)               | The dressing gear utilized by the faction.
+[Extra Equipment](#extra-equipment) | Other equipment utilized by the faction.
+Vehicles                            | Vehicles of the faction, used by DAC and Dynamic Vehicle Markers
+Objects                             | Objects used to create a DAC camp
 
 #### Faction Info
 
@@ -186,17 +179,46 @@ Variable               | Description
 `_countWeaponsATCARGO` | 
 `_countGrenadesCARGO`  | 
 
-##### Medical Supplies
+##### Medical
 
-Determines the amount of medical supplies the faction's medics and regular units will carry - should be entirely self-explanatory.
+Determines the amount of medical supplies the units will carry.
+
+Variable              | Description
+---------------------:|------------
+**_countX**           | Determines the amount of relevant items.
+`_countBANDAGE`       | Bandage
+`_countMORPHINE`      | Morphine
+`_countEPI`           | Epinephrine
+`_countCAT`           | Tourniquet
+`_countBLOODBAG`      | Blood IV
+`_countPAK`           | Personal Aid Kit
+**_countXCARGO**      | How many items will be included in the faction's cargo supplies.
+`_countBandageCARGO`  | 
+`_countMorphineCARGO` | 
+`_countEpiCARGO`      | 
+`_countBloodbagCARGO` | 
+`_countPAKCARGO`      | 
 
 ##### Uniforms
 
 This section allows you to customize the uniforms and clothes worn by the units, divided by _HEAD_, _UNIFORM_, _VEST_, and _BACKPACK_. Same deal as before: for each class you may set it to be unique or just use it some other already defined value, like `_commonVEST`.
 
-A very common pattern is to make an array with possible uniforms, and then select them randomly through `_randomHEAD = selectRandom _headsLIST;`, as seen in the [Mujahideen](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/factions/mujahideen.sqf) loadout.
+A very common pattern is to make an array with possible clothes and then select them randomly, as seen [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/4a562b658158321dc6b36c0916112ce89706c961/loadouts/factions/template.sqf#L85).
 
-Support for the HMG and tripods also included.
+##### Extra Equipment
+
+Specifies some extra Faction equipment not covered by the other sections.
+
+Variable        | Description
+---------------:|------------
+`_HMG`          | Dismantled HMG.
+`_HMGTripod`    | Folded tripod for the HMG.
+`_StaticAT`     | Dismantled Static AT Launcher.
+`_ATTripod`     | Folded tripod for the Static AT Launcher.
+`_mortar`       | Dismantled Mortar.
+`_mortarTripod` | Folded tripod for the Mortar.
+`_UAVBag`       | UAV Backpack
+`_UAVTerminal`  | UAV Terminal item
 
 ## Structures
 
