@@ -302,43 +302,51 @@ Items that are added to all roles such as a map, compass, NVG, radio, earplugs, 
 Let's open [cargo-list.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/cargo-list.sqf). From the get go, it's already kinda obvious what's going on: each case represents a different kind of loadout you can add to your cargo - such as "medical" and "ammo" - with different equipment and gear.
 
 ```sqf
-[[_object,"magazine",
-	[_bchemlight,25],
-	[_rchemlight,25],
-	[_gchemlight,25],
-	[_wsmoke,25],
-	[_rsmoke,25],
-	[_gsmoke,25]
-]] spawn BRM_FMK_fnc_addtoCargo;
+[[_object,
+	[_bchemlight, 25],
+	[_rchemlight, 25],
+	[_gchemlight, 25],
+	[_wsmoke, 25],
+	[_rsmoke, 25],
+	[_gsmoke, 25]
+]] call BRM_FMK_fnc_addItems;
 ```
 
-Means, in this case, we'll be adding 25 of each chemlight and 25 of each smoke grenade. `_object` refers to our target container, and `"magazine"` denotes we're adding magazines, not `"weapon"` or `"item"` (this is important to note). Suppose we want to add Parachutes to an aircraft:
-
-```sqf
-case "parachutes": {
-	[[_object,"backpack",
-		[_parachute , 15]
-	]] spawn BRM_FMK_fnc_addtoCargo;
-};
-```
-
-Feel free to play around and add your own loadout cases as your mission demands.
+Means, in this case, we'll be adding 25 of each chemlight and smoke grenade. `_object` refers to our target container.
 
 ### Usage
 
 In order to use the cargo system, we'll be utilizing the function [BRM_fnc_assignCargo](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/loadouts/fn_assignCargo.sqf), with the following parameters:
 
 1. The object where the cargo will go. `this` or `_myBox`
-2. Faction the object belongs to. Apart from the faction name, `"opfor"`, `"blufor"`, etc. may also be utilized.
-3. Array containing all cargo cases. `["ammo", "ammo_big"]`
+2. Faction the object belongs to:
 
-In the end, we should have something like:
+Value               | Alias
+-------------------:|------
+`"side_a"`           |
+`"side_b"`           |
+`"side_c"`           |
+`"blufor"`          | `"west"`
+`"opfor"`          | `"redfor"`, `"east"`
+`"independent"`     | `"resistance"`, `"indfor"`, `"guerilla"`, `"guer"`
+Specific Faction ID |
 
+3. Array containing cargo cases. `["ammo", "ammo_big"]`
+
+Example:
 ```sqf
 [this, "opfor", ["ammo","medical","medical_adv"]] spawn BRM_fnc_assignCargo;
 ```
 
-Look at the examples included in the default Framework scenario: they should give you a good idea on how it's done.
+Look at the examples included in the default Framework mission: they should give you a good idea on how it's done.
+
+### Custom
+
+If the available options given in [cargo-list.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/cargo-list.sqf) doesn't meet your needs for your mission, then you can use a mission version of that file (`mission/settings/mission-settings.sqf`) and customize it however you wish. You can also [tell us](https://github.com/broma-arma/BromA-Framework-A3-Addon/discussions/190) about additional options that you would like added.
+
+In order for your mission to use your mission's cargo-list.sqf, you will need to set `read_local_cargo` to `true` in `mission/settings/mission-settings.sqf`. E.g. `read_local_cargo = true;`
+
+Do note that the Addon's and mission's cargo-list.sqf are exclusive from each other. So, you'll have to specify all cargo cases that you want to use in your mission's cargo-list.sqf file if you enable `read_local_cargo`.
 
 ## In closing
 
