@@ -1,5 +1,3 @@
-
-
 ## Intro
 
 In many missions, mission makers such as yourself will find it interesting to use equipment not generally issued alongside regular units, or even in some cases, want to make a completely new class. Usually in ArmA 3, such endeavors would require either lengthy Virtual Arsenal imports or third party mods; in the Framework, however, things are much simpler.
@@ -21,13 +19,21 @@ These content sheets may be expanded at will, but for the most part they contain
 
 ## Loadouts
 
-### Configuring
+Unit loadouts are specified in 2 files, referred to as the Faction and Structure.
+
+The Structure determines what each role will receive.
+
+The Faction determines the items and amounts that the Structure will give.
+
+### Faction
+
+#### Configuring
 
 In the Framework's [mission/settings/mission-settings.sqf](https://github.com/broma-arma/BromA-A3-Framework-Mark3/blob/master/mission/settings/mission-settings.sqf#L33) file, the `side_a_faction`, `side_b_faction`, and `side_c_faction` specifies the loadout used by the side.
 
 The available faction names can be found in the Addon's [loadouts/faction-list.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/faction-list.sqf), which also specifies the file that contains the faction's loadout. For example, the default `side_a_faction` is set to `"NATO"`. Checking the Addon's [faction-list.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/faction-list.sqf), we see that `"NATO"`'s loadout is in [`factions\nato.sqf`](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/factions/nato.sqf).
 
-### Modify
+#### Modify
 
 If a faction doesn't quite fit your needs, the Framework allows making modifications to a faction's loadout.
 
@@ -56,7 +62,7 @@ switch(_factionID) do {
 _countRIFLE = 5;
 ```
 
-### Custom
+#### Custom
 
 If none of the factions fit your needs, the Framework allows creating and using custom factions. If you do create a custom faction, it should be submitted to the [Addon](https://github.com/broma-arma/BromA-Framework-A3-Addon/).
 
@@ -91,7 +97,7 @@ Section                             | Description
 Vehicles                            | Vehicles of the faction, used by DAC and Dynamic Vehicle Markers
 Objects                             | Objects used to create a DAC camp
 
-#### Faction Info
+##### Faction Info
 
 Variable            | Description
 -------------------:|------------
@@ -107,7 +113,7 @@ Variable            | Description
 `_defaultColor`     | The color of the faction. The color is a [CfgMarkerColors](https://community.bistudio.com/wiki/Arma_3:_CfgMarkerColors#Marker_Color_Classes) color, without the "Color" prefix. E.g. "red", "khaki", "green", etc.
 `_factionSkill`     | Ignore, unused.
 
-##### Weapons
+###### Weapons
 
 `_commonX`<br />
 A peculiarity of the Framework loadout system, this system allows you to determine weapons which will be shared across all other classes.<br />
@@ -148,7 +154,7 @@ Variable                  | Description
 `_mgSCOPE`                | Sight on the `_commonAR` weapon, only in "HIGH-TIER" or "US_STRUCTURE" Structure.
 `_reconSCOPE`             | Sight used by Recon roles.
 
-##### Ammo Count
+###### Ammo Count
 
 Variable               | Description
 ----------------------:|------------
@@ -179,7 +185,7 @@ Variable               | Description
 `_countWeaponsATCARGO` | 
 `_countGrenadesCARGO`  | 
 
-##### Medical
+###### Medical
 
 Determines the amount of medical supplies the units will carry.
 
@@ -199,13 +205,13 @@ Variable              | Description
 `_countBloodbagCARGO` | 
 `_countPAKCARGO`      | 
 
-##### Uniforms
+###### Uniforms
 
 This section allows you to customize the uniforms and clothes worn by the units, divided by _HEAD_, _UNIFORM_, _VEST_, and _BACKPACK_. Same deal as before: for each class you may set it to be unique or just use it some other already defined value, like `_commonVEST`.
 
 A very common pattern is to make an array with possible clothes and then select them randomly, as seen [here](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/4a562b658158321dc6b36c0916112ce89706c961/loadouts/factions/template.sqf#L85).
 
-##### Extra Equipment
+###### Extra Equipment
 
 Specifies some extra Faction equipment not covered by the other sections.
 
@@ -220,29 +226,74 @@ Variable        | Description
 `_UAVBag`       | UAV Backpack
 `_UAVTerminal`  | UAV Terminal item
 
-## Structures
+### Structure
 
-Let's go over [mujahideen.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/factions/mujahideen.sqf).
-
-Clocking about 200 lines, at first the loadout sheets might appear to be bloated and cluttered, but consider how many classes and units are fully supported, with AGM, ACE3 and even vanilla medical systems integrated, hopefully you'll understand how truly efficient it really is.
-
-1. **Unit Loadout** - what will each individual unit class have.
-2. **Misc** - maps, compass, NVGs, everything considered an essential.
+Example: [high_tier_army.sqf](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/master/loadouts/factions/structures/high_tier_army.sqf)
 
 **UNITS**
 
-Each and every different unit has the potential to be customized like any other. Let's go over the individual functions to make sure you run into no trouble.
+What each role will have.
 
-* **_useUniform** will add the designated HEAD, UNIFORM, VEST and BACKPACK to the unit.
-* **_addToVest** / **_addToBackpack** / **_addToUniform** adds whatever designated item to the piece.
-* **_addWeaponKit** gives the unit the desired weapon and the amount of rounds.
-* **_attachToWeapon** attaches the designated equipment to either your "primary" or "secondary" weapon.
-* **_addRadio** will add a radio to the unit. "BP" for a backpack radio, "LR" for a long-range, "SR" for a short-range. This function is both ACRE2 and TFAR compatible.
-* **_linkItem** gives and links items such as maps, compass and other things with the unit.
+Variable               | Role
+----------------------:|-----
+_isOfficer`            | Officer
+_isSquadLeader`        | Squad Leader
+_isTeamLeader`         | Team Leader
+_isRifleman`           | Rifleman
+_isRiflemanAT`         | Rifleman (AT)
+_isMarksman`           | Marksman/Sharpshooter
+_isAutorifleman`       | Autorifleman
+_isAutoriflemanAsst`   | Asst. Autorifleman
+_isLifeSaver`          | Combat Life Saver
+_isGrenadier`          | Grenadier
+_isHelicopterPilot`    | Helicopter Pilot
+_isHelicopterCrew`     | Helicopter Crew
+_isEngineer`           | Engineer/Repair Specialist
+_isCrewman`            | Crewman
+_isPilot`              | Pilot
+_isRTO`                | JTAC/Recon JTAC
+_isReconLeader`        | Recon Team Leader
+_isRecon`              | Recon Scout
+_isReconDemo`          | Recon Demo Specialist
+_isReconMedic`         | Recon Paramedic
+_isReconAT`            | Recon Scout (AT)
+_isReconMarksman`      | Recon Marksman
+_isDemo`               | Explosive Specialist
+_isHMG`                | Gunner (HMG)
+_isStaticAT`           | Gunner (AT)
+_isUAVOperator`        | UAV Operator
+_isHMGTripod`          | Asst. Gunner (HMG/GMG)
+_isATTripod`           | Asst. Gunner (AT)
+_isMortar`             | Gunner (Mk6)
+_isMortarAssistant`    | Asst. Gunner (Mk6)
+_isWeaponsAT`          | Missile Specialist (AT)
+_isWeaponsATAssistant` | Asst. Missile Specialist (AT)
+_isWeaponsAA`          | Missile Specialist (AA)
+_isWeaponsAAAssistant` | Asst. Missile Specialist (AA)
+_isSniper`             | Sniper
+_isSpotter`            | Spotter
+_isMMG`                | Heavy Gunner
+_isMMGAsst`            | Ammo Bearer
+
+Function (`BRM_FMK_fnc_*`) | Description
+------------------------:|------------
+`addAmmo`                | Add magazines to the unit.
+`addAmmoAuto`            | Add magazines, from a config name search, to the unit.
+`addEarplugs`            | Add earplugs to the unit.
+`addOptics`              | Add binoculars to the unit.
+`addRadio`               | Add a radio to the unit. `"SR"` for a short-range, `"LR"` for a long-range, `"BP"` for a backpack.
+`addtoBackpack`          | Add specified items to the unit in their Backpack.
+`addtoUniform`           | Add specified items to the unit in their Uniform.
+`addtoVest`              | Add specified items to the unit in their Vest.
+`addWeapon`              | Add a weapon to the unit.
+`addWeaponKit`           | Add a weapon and magazines to the unit.
+`attachToWeapon`         | Add attachments to `"primary"`, `"secondary"`, or `"handgun"` weapon.
+`linkItem`               | Add and links items such as a compass, map, watch, NVGs, or GPS to the unit.
+`useUniform`             | Add the headgear, uniform, vest, and backpack to the unit.
 
 **MISC**
 
-Just the regular stuff: adds SR radios, maps, earplugs, etc.
+Items that are added to all roles such as a map, compass, NVG, radio, earplugs, etc.
 
 ## Cargo
 
