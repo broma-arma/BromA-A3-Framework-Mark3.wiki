@@ -215,16 +215,35 @@ A very common pattern is to make an array with possible clothes and then select 
 
 Specifies some extra Faction equipment not covered by the other sections.
 
-Variable        | Description
----------------:|------------
-`_HMG`          | Dismantled HMG.
-`_HMGTripod`    | Folded tripod for the HMG.
-`_StaticAT`     | Dismantled Static AT Launcher.
-`_ATTripod`     | Folded tripod for the Static AT Launcher.
-`_mortar`       | Dismantled Mortar.
-`_mortarTripod` | Folded tripod for the Mortar.
-`_UAVBag`       | UAV Backpack
-`_UAVTerminal`  | UAV Terminal item
+Variable            | Description
+-------------------:|------------
+`_HMG`              | Dismantled HMG.
+`_HMGTripod`        | Folded tripod for the HMG.
+`_StaticAT`         | Dismantled Static AT Launcher.
+`_ATTripod`         | Folded tripod for the Static AT Launcher.
+`_mortar`           | Dismantled Mortar.
+`_mortarTripod`     | Folded tripod for the Mortar.
+`_UAVBag`           | UAV Backpack
+`_UAVTerminal`      | UAV Terminal item
+`_NVG`              | Nightvision goggles.
+`_binoc`            | Binoculars.
+`_laserdesignator`  | Laser Designator.
+`_rangefinder`      | Rangefinder.
+`_grenade`          | Grenade. Note: This is a [content variable](https://github.com/broma-arma/BromA-Framework-A3-Addon/blob/1e3e40f38a8ab88f8381e9a6187f50a3456f95f7/loadouts/content/broma-misc-list.sqf#L66), not a faction variable. However, it is commonly overriden in factions, so is included here.
+
+###### Misc
+
+Miscellaneous variables.
+
+Variable              | Description
+---------------------:|------------
+`_isSpecATDisposable` | This is automatically detected and shouldn't be needed for most, if not all, launchers. Set to `true` or `false`, depending on if `_specAT` is disposable.
+`_nightOnlyNVGs`      | Set to `true` for nightvision goggles to be given to AI, only if mission is night.
+`_aiBackpackRadios`   | Set to `true` for AI to receive LR backpack radios.
+`_bigBACKPACK`        | Big backpack, used by units with a larger inventory demand. (Demo, AT, AA, Weapon Assistants, Medic)
+`_medicalBACKPACK`    | Medic specific backpack. If not defined, `_bigBACKPACK` will be used.
+`_reconBACKPACK`      | Recon specific backpack. If not defined, `_commonBACKPACK` will be used.
+`_specATBACKPACK`     | MAT specific backpack. If not defined, `_bigBACKPACK` will be used.
 
 ### Structure
 
@@ -234,62 +253,62 @@ Example: [high_tier_army.sqf](https://github.com/broma-arma/BromA-Framework-A3-A
 
 What each role will have.
 
-Variable               | Role
-----------------------:|-----
-_isOfficer`            | Officer
-_isSquadLeader`        | Squad Leader
-_isTeamLeader`         | Team Leader
-_isRifleman`           | Rifleman
-_isRiflemanAT`         | Rifleman (AT)
-_isMarksman`           | Marksman/Sharpshooter
-_isAutorifleman`       | Autorifleman
-_isAutoriflemanAsst`   | Asst. Autorifleman
-_isLifeSaver`          | Combat Life Saver
-_isGrenadier`          | Grenadier
-_isHelicopterPilot`    | Helicopter Pilot
-_isHelicopterCrew`     | Helicopter Crew
-_isEngineer`           | Engineer/Repair Specialist
-_isCrewman`            | Crewman
-_isPilot`              | Pilot
-_isRTO`                | JTAC/Recon JTAC
-_isReconLeader`        | Recon Team Leader
-_isRecon`              | Recon Scout
-_isReconDemo`          | Recon Demo Specialist
-_isReconMedic`         | Recon Paramedic
-_isReconAT`            | Recon Scout (AT)
-_isReconMarksman`      | Recon Marksman
-_isDemo`               | Explosive Specialist
-_isHMG`                | Gunner (HMG)
-_isStaticAT`           | Gunner (AT)
-_isUAVOperator`        | UAV Operator
-_isHMGTripod`          | Asst. Gunner (HMG/GMG)
-_isATTripod`           | Asst. Gunner (AT)
-_isMortar`             | Gunner (Mk6)
-_isMortarAssistant`    | Asst. Gunner (Mk6)
-_isWeaponsAT`          | Missile Specialist (AT)
-_isWeaponsATAssistant` | Asst. Missile Specialist (AT)
-_isWeaponsAA`          | Missile Specialist (AA)
-_isWeaponsAAAssistant` | Asst. Missile Specialist (AA)
-_isSniper`             | Sniper
-_isSpotter`            | Spotter
-_isMMG`                | Heavy Gunner
-_isMMGAsst`            | Ammo Bearer
+Variable                | Role
+-----------------------:|-----
+`_isOfficer`            | Officer
+`_isSquadLeader`        | Squad Leader
+`_isTeamLeader`         | Team Leader
+`_isRifleman`           | Rifleman
+`_isRiflemanAT`         | Rifleman (AT)
+`_isMarksman`           | Marksman/Sharpshooter
+`_isAutorifleman`       | Autorifleman
+`_isAutoriflemanAsst`   | Asst. Autorifleman
+`_isLifeSaver`          | Combat Life Saver
+`_isGrenadier`          | Grenadier
+`_isHelicopterPilot`    | Helicopter Pilot
+`_isHelicopterCrew`     | Helicopter Crew
+`_isEngineer`           | Engineer/Repair Specialist
+`_isCrewman`            | Crewman
+`_isPilot`              | Pilot
+`_isRTO`                | JTAC/Recon JTAC
+`_isReconLeader`        | Recon Team Leader
+`_isRecon`              | Recon Scout
+`_isReconDemo`          | Recon Demo Specialist
+`_isReconMedic`         | Recon Paramedic
+`_isReconAT`            | Recon Scout (AT)
+`_isReconMarksman`      | Recon Marksman
+`_isDemo`               | Explosive Specialist
+`_isHMG`                | Gunner (HMG)
+`_isStaticAT`           | Gunner (AT)
+`_isUAVOperator`        | UAV Operator
+`_isHMGTripod`          | Asst. Gunner (HMG/GMG)
+`_isATTripod`           | Asst. Gunner (AT)
+`_isMortar`             | Gunner (Mk6)
+`_isMortarAssistant`    | Asst. Gunner (Mk6)
+`_isWeaponsAT`          | Missile Specialist (AT)
+`_isWeaponsATAssistant` | Asst. Missile Specialist (AT)
+`_isWeaponsAA`          | Missile Specialist (AA)
+`_isWeaponsAAAssistant` | Asst. Missile Specialist (AA)
+`_isSniper`             | Sniper
+`_isSpotter`            | Spotter
+`_isMMG`                | Heavy Gunner
+`_isMMGAsst`            | Ammo Bearer
 
 Function (`BRM_FMK_fnc_*`) | Description
-------------------------:|------------
-`addAmmo`                | Add magazines to the unit.
-`addAmmoAuto`            | Add magazines, from a config name search, to the unit.
-`addEarplugs`            | Add earplugs to the unit.
-`addOptics`              | Add binoculars to the unit.
-`addRadio`               | Add a radio to the unit. `"SR"` for a short-range, `"LR"` for a long-range, `"BP"` for a backpack.
-`addtoBackpack`          | Add specified items to the unit in their Backpack.
-`addtoUniform`           | Add specified items to the unit in their Uniform.
-`addtoVest`              | Add specified items to the unit in their Vest.
-`addWeapon`              | Add a weapon to the unit.
-`addWeaponKit`           | Add a weapon and magazines to the unit.
-`attachToWeapon`         | Add attachments to `"primary"`, `"secondary"`, or `"handgun"` weapon.
-`linkItem`               | Add and links items such as a compass, map, watch, NVGs, or GPS to the unit.
-`useUniform`             | Add the headgear, uniform, vest, and backpack to the unit.
+--------------------------:|------------
+`addAmmo`                  | Add magazines to the unit.
+`addAmmoAuto`              | Add magazines, from a config name search, to the unit.
+`addEarplugs`              | Add earplugs to the unit.
+`addOptics`                | Add binoculars to the unit.
+`addRadio`                 | Add a radio to the unit. `"SR"` for a short-range, `"LR"` for a long-range, `"BP"` for a backpack.
+`addtoBackpack`            | Add specified items to the unit in their Backpack.
+`addtoUniform`             | Add specified items to the unit in their Uniform.
+`addtoVest`                | Add specified items to the unit in their Vest.
+`addWeapon`                | Add a weapon to the unit.
+`addWeaponKit`             | Add a weapon and magazines to the unit.
+`attachToWeapon`           | Add attachments to `"primary"`, `"secondary"`, or `"handgun"` weapon.
+`linkItem`                 | Add and links items such as a compass, map, watch, NVGs, or GPS to the unit.
+`useUniform`               | Add the headgear, uniform, vest, and backpack to the unit.
 
 **MISC**
 
