@@ -1,507 +1,452 @@
 # Framework Plugins
 Plugins are the backbone of the Framework, determining what features are added into the mission and how they are configured - and as such they behave in a fundamentally modular manner, configured to not only work out of the box with the rest of the Framework, but also simple to be disabled and removed should the mission maker call for it.
 
-### Disabling Plugins
+#### Disabling Plugins
 If one or more features aren't what you need in your mission, worry not, as removing them is very simple. Open and comment whatever you desire from:
 
 	framework\plugins\plugins.cpp
 
 Keep in mind that every single plugin has been added for a reason and is properly optimized - removing plugins to avoid "bloat" might be tempting but it solves a problem that doesn't exist in the first place.
 
-## LIST OF PLUGINS
-* [ACE3 Compatibility](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#ace3-compatibility)
-* [AGM Compatibility](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#agm-compatibility)
-* [AO Limiting](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#ao-limit)
-* [Block third-person](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#block-third-person)
-* [CH View Distance](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#ch-view-distance)
-* [Chairs](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#chairs-plugin)
-* [Commander Lock](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#commander-lock)
-* [CSSA3 Spectator Script](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#cssa3-spectator-script)
-* [F3's Casualty Cap](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#f3s-casualties-cap)
-* [F3's Body Removal](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#f3s-body-removal)
-* [Friendly Fire warning](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#friendly-fire-warning)
-* [Headless Client manager](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#headless-client-manager)
-* [JIP Teleporting](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#jip-teleport)
-* [Loading Screen](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#loading-screen)
-* [Map Cover](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#map-cover)
-* [Mission maker tools](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#mission-maker-tools)
-* [Prevent Reslot](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#prevent-reslot)
-* [Respawn System](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#respawn-system)
-* [Setup Zone](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#setup-zone)
-* [Spawn AI](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#spawn-ai)
-* [Spawn Protection](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#spawn-protection)
-* [Synchronize Status](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#sync-status)
-* [Team Roster](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#team-roster)
-* [TFAR Compatibility](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#tfar-compatibility)
-* [Time Acceleration](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#time-acceleration)
-* [Time Limit](https://github.com/broma-arma/BromA-A3-Framework-Mark3/wiki/Plugins#time-limit)
-
 ***
 
-## ACE3 Compatibility
+## ACE3
 
-### Description:
-The plugin will spawn all modules required to make ACE3 work dynamically, without the necessity of placed modules. Thanks to it, several parameters may be set on an individual mission standard.
-### Parameters:
-Revive time - determines how long players will have to live after going unconscious.
-Lives - How many times can a player die before no longer being able to get up.
-Medical System - determines between the Advanced and Basic medical system.
+Adds a help entry for medical in the diary and some mission parameters.
+#### Parameters
+Revive time - determines how long players will have to live after going unconscious.\
+Lives - How many times can a player die before no longer being able to get up.\
+Medical System - determines between the Advanced and Basic medical system.\
 Make everyone medic - Self-explanatory.
-### Settings:
 
-All settings can be found at mission\settings\mods-settings\ace3-settings.sqf.
-
-Enables litter and discards upon treatment.
-
-	ACE_medicalTreatment_allowLitter = true;
-	
-Delay for removing litter objects in seconds.
-
-	ACE_medicalTreatment_litterRemove = 3000;
-	
-Enable screams of pain.	
-	
-	ACE_Medical_screams = true;
-	
-Damage a player can sustain before being killed.
-
-	ACE_Medical_playerDamage = 1;
-	
-Damage the AI can sustain before being killed
-
-	ACE_Medical_aiDamage = 1;
-	
-Enables unconscious states for AI-controlled units.
-
-	ACE_Medical_unconAI = 0;
-	
-Prevents units from dying instantly and makes them unconscious instead.
-
-	ACE_Medical_preventInstaDeath = true;
-	
-Coefficient to modify the bleeding speed
-
-	ACE_Medical_bleeding = 1;
-	
-Coefficient to modify the pain
-
-	ACE_Medical_pain = 1;
-	
-Advanced medical settings:
-	
-Select what units the medical system will be enabled for (adv only).
-
-	ACE_Medical_enableFor = 0;
-	
-Enable wounds reopening.
-
-	ACE_Medical_advWounds = true;
-	
-Enable damage from vehicle crashes
-
-	ACE_Medical_Veh = true;
-	
-Who can use the PAK?
-
-	ACE_medicalTreatment_usePAK = 1;
-	
-Consume PAK on treatment
-
-	ACE_medicalTreatment_consumePAK = 1;
-	
-Locations enabled for PAK use
-
-	ACE_medicalTreatment_usePAKLocation = 0;
-	
-Who can use the surgical kit?
-
-	ACE_medicalTreatment_useSurgKit = 1;
-	
-Consume a Surgical Kit on treatment
-
-	ACE_medicalTreatment_consumeSurgKit = 0;
-	
-Locations enabled for Surgical Kit use
-
-	ACE_medicalTreatment_useSurgKitLocation = 0;
+> [!WARNING]
+> The `mission/settings/mods-settings/ace3-settings.sqf` file is no longer used and any changes to it will not have any effect.
 
 ***
 
-## AGM Compatibility
+## ACE3 Spectator
+Manages some stuff about the spectator system.
 
-### Description:
-This plugin is manages the creation of AGM related modules, such as respawning and the medical system, tied to the relevant parameters.
-### Parameters:
-Revive time - determines how long players will have to live after going unconscious.
-### Settings:
-Non-medic units can use epinephrine and blood bags.
+***
 
-	agm_settings_AllowNonmedics = true;
-
-Unconcious units wake up by themselves after a while.
-
-	agm_settings_AutomaticWakeup = true;
-
-How much a unit bleeds, default 1.
-
-	agm_settings_CoefBleeding = 1;
-
-How much damage a unit takes, default 1.
-
-	agm_settings_CoefDamage = 1;
-
-How harder it is for non-medics to perform medical actions, default 1.
-
-	agm_settings_CoefNonMedic = 4;
-
-How much pain a unit feels, default 1.
-
-	agm_settings_CoefPain = 1;
-
-Player units who are unconcious will not die after being shot again.
-
-	agm_settings_PreventDeathWhileUnconscious = true;
-
-Player units won't die before going unconcious.
-
-	agm_settings_PreventInstaDeath = true;
-
-Require a diagnosis before treating a wounded unit.
-
-	agm_settings_RequireDiagnosis = false;
-
-Require only a single bandage to treat a unit.
-
-	agm_settings_SingleBandage = false;
-
-Disables screams of pain.
-
-	agm_settings_DisableScreams = false;
-### Functions:
-    NAME: BRM_AGM_fnc_AGM_RevivePlayer
-    AUTHOR(s): Nife
-    DESCRIPTION: Revives a unit's AGM parameters.
-    PARAMETERS:
-        0 - Player (OBJECT)
-    USAGE:
-    [player] spawn BRM_AGM_fnc_AGM_RevivePlayer;
-    RETURNS: Nothing.
+## AI Spawner
+Spawn AI.
+#### Settings
+| Setting | Description |
+| ---: | --- |
+| TODO Setting | TODO Description |
 
 ***
 
 ## AO Limit
-### Description:
-Runs any code the mission maker wants whenever a player leaves the designated Area of Operations, denoted by a marker named "ao".
-### Settings
-Code that will be executed when a player leaves the area.
-*_pos* - Position within the area.
-*_targetObject* - Player, or player's vehicle, that left the area.
+Runs code when a player leaves the designated area of operations, denoted by a marker named "ao".
 
-    left_ao_do = { hintSilent "Please remain within the Area of Operations." };
-    left_ao_do = { _targetObject setPos _pos };
-    left_ao_do = { _targetObject setDamage 1 };
+| Variable | Description |
+| ---: | --- |
+| `_pos` | Position within the area. |
+| `_targetObject` | Player, or player's vehicle, that left the area. |
+
+#### Examples
+```sqf
+left_ao_do = { hintSilent "Please remain within the area of operations."; }; // Default
+left_ao_do = { _targetObject setPos _pos; }; // Force player/vehicle to remain in the AO.
+left_ao_do = { _targetObject setDamage 1; }; // Kill deserters
+```
 
 ***
 
 ## Block third-person
-### Description:
 It's very common that depending on the context of your mission, the use of Third Person perspective might be undesirable: for TvTs and other scenarios where realism is intended, it can cause balance issues and make things weird. However disabling it all together isn't a good solution as some missions will require players to drive in vehicles with no modeled interiors or fly on first person only, which might prove difficult.
 
 So in order to give the mission maker the choice, a plugin to block the use of third person depending on context has been included into the Framework.
-### Parameters
-Who will be able to use third person mode? DISABLED / EVERYONE / DRIVERS
-### Settings
-Add units who you wish to be exempt from the restriction:
 
-    tp_allowed_units = [];
+#### Settings
+| Setting | Description |
+| ---: | --- |
+| `tp_allowed_units` | Add units who you wish to be exempt from the restriction |
 
-***
+#### Parameters
+| Parameter | Options |
+| ---: | --- |
+| Third person enabled | Disabled<br />Enabled<br />Drivers/Commanders only |
 
-## CH View Distance
-### Description:
-[Excellent script by Champ-1](http://www.armaholic.com/page.php?id=27390), integrated to work with the framework as a Plugin you can easily disable and configure.
-
-Press the "U" key to open the menu to change your terrain/object rendering distance.
-### Settings:
-Allows players to turn grass off - recommended FALSE for TVTs.
-
-    CHVD_allowNoGrass = true;
-
-Max rendering distance for the terrain.
-
-    CHVD_maxView = 12000;
-
-Max rendering distance for objects.
-
-    CHVD_maxObj = 12000;
+#### Examples
+```sqf
+// Command group
+tp_allowed_units = [blu_0_0_1, blu_0_0_2, blu_0_0_3];
+// Command, squad leaders, and team leaders
+tp_allowed_units = [blu_0_0_1, blu_1_0_1, blu_1_1_1, blu_1_2_1, blu_2_0_1, blu_2_1_1, blu_2_2_1, blu_3_0_1, blu_3_1_1, blu_3_2_1, blu_4_0_1, blu_4_1_1, blu_4_2_1, blu_5_0_1];
+// Vehicle crew
+tp_allowed_units = [blu_11_1_1, blu_11_1_2, blu_11_1_3, blu_12_1_1, blu_12_1_2, blu_12_1_3, blu_12_1_4];
+// Helicopter/Plane pilots
+tp_allowed_units = [blu_13_1_1, blu_13_1_2, blu_14_1_1, blu_14_1_2, blu_14_2_1, blu_14_2_2];
+```
 
 ***
 
-## Chairs Plugin
-### Description:
-This is a plugin that makes chairs sittable, [based off this script made by McRae](http://www.armaholic.com/page.php?id=22145). You can also drag them around, but be careful not to trip over them and break your neck.
+## Casualty Cap
+Ends the mission after a certain parameter determined percentage of mission set groups have died.
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `casualty_group_BLU` | Casualty groups for BLUFOR.<br />Must be a string that evaluates to an array. | `casualty_group_BLU = "[blu_0_0, blu_1_0, blu_1_1, blu_1_2, blu_2_0, blu_2_1, blu_2_2, blu_3_0, blu_3_1, blu_3_2, blu_4_0, blu_4_1, blu_4_2]";` |
+| `casualty_group_OP` | Casualty groups for OPFOR.<br />Must be a string that evaluates to an array. | `casualty_group_OP = "[op_0_0, op_1_0, op_1_1, op_1_2, op_2_0, op_2_1, op_2_2, op_3_0, op_3_1, op_3_2, op_4_0, op_4_1, op_4_2]";` |
+| `casualty_group_IND` | Casualty groups for INDFOR.<br />Must be a string that evaluates to an array. | `casualty_group_IND = "[ind_0_0, ind_1_0, ind_1_1, ind_1_2, ind_2_0, ind_2_1, ind_2_2, ind_3_0, ind_3_1, ind_3_2, ind_4_0, ind_4_1, ind_4_2]";` |
+
+#### Parameters
+| Parameter | Options | Description |
+| --- | --- | --- |
+| Casualty Cap | - Disabled (Default)<br />- 80%<br />- 90%<br />- 95%<br />- 100% | Percentage of players that must be dead in order to fail the mission. |
 
 ***
 
-## Civilian casualties counter
-### Description:
+## [CH View Distance](https://steamcommunity.com/sharedfiles/filedetails/?id=837729515)
+Integrated to work with the framework as a Plugin you can easily disable and configure.
+
+Press Ctrl + \ to open the menu to change your terrain/object rendering distance.
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `CHVD_allowNoGrass` | Allows players to turn grass off - recommended `false` for TVTs. | `CHVD_allowNoGrass = (mission_game_mode == "coop");` |
+| `CHVD_maxView` | Max rendering distance for the terrain. | `CHVD_maxView = 12000;` |
+| `CHVD_maxObj` | Max rendering distance for objects. | `CHVD_maxObj = 12000;` |
+
+***
+
+## Civilian Casualty Cap
 Players can get particularly trigger-happy in missions, completely disregarding the safety of the poor and innocent virtual dwellers of their virtual battles. In order to add some extra dose of challenge, this script will watch over how many civilians are killed, and upon reaching a certain threshold, punish the perpetrators with a mission failure.
-### Settings:
-Include all sides who will be held accountable for civilian deaths:
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `responsible_sides` | Sides who will be held accountable for civilian deaths. | `responsible_sides = [side_a_side, side_b_side];` |
 
-    responsible_sides = [side_a_side, side_b_side]
-
-### Parameters:
-How many civilians can be killed before the mission ends.
+#### Parameters
+| Parameter | Options | Description |
+| --- | --- | --- |
+| Tolerance with civilian deaths | - Disabled<br />- Low: 5<br />- Medium: 15<br />- High: 30 | How many civilians can be killed before the mission ends. |
 
 ***
 
 ## Commander Lock
-### Description:
 Before a mission can be properly started, some extra preparations are usually needed, whatever they may be. With that in mind, this plugin will make sure that until an authorized unit gives the mission the All Clear, players will not be able to fire their weapons, throw any grenades, enter any vehicles, or if your mission is a TVT, leave their setup zones.
-### Settings:
-These units will be allowed to either start the mission, or ready their respective sides. Must be a string that compiles as an array.
-
-     co_lock_units = "[blu_0_0_1, op_0_0_1, ind_0_0_1]";
-
-TVT mode, meaning the players will have to wait until other sides are ready as well.
-
-     co_lock_tvt_mode = false;
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `co_lock_units` | Units that can start the mission or ready their respective sides.<br />Must be a string that compiles as an array. | `co_lock_units = "[blu_0_0_1, blu_1_0_1, op_0_0_1, op_1_0_1, ind_0_0_1, ind_1_0_1]";` |
+| `co_lock_tvt_mode` | TVT mode, meaning the players will have to wait until other sides are ready as well. | `co_lock_tvt_mode = false;` |
 
 ***
 
-## CSSA3 Spectator Script
-### Description:
-[A really well made Spectator Script by Cyrokrypto](http://www.armaholic.com/page.php?id=27948), adapted to work with the default Respawn System in the Framework.
-
-***
-
-## DAC Plugin
-### Description:
+## DAC
 Working with DAC can be confusing and painful, especially considering the vast amount of features and customizations. With that in mind, the Framework includes a way to create DAC zones using nothing but verbose sentences, all Headless Client compatible.
 
-This is a large subject, so this plugin is detailed in further detail in its own page.
+This is a large subject, so this plugin is detailed in further detail in its [own page](DAC-Plugin).
 
 ***
 
-## F3's Casualties Cap
-### Description:
-Adapted version of the [F3 Framework's Casualties Cap component](http://ferstaberinde.com/f3/en//index.php?title=Casualties_Cap), edited to work with the BromA Framework.
-### Settings:
-These will determine the GROUPS accounted by the script (must be a string that evaluates to an array):
-
-    casualty_group_a = "[blu_1_0, blu_1_1, blu_1_2, blu_2_0, blu_2_1, blu_2_2, blu_3_0, blu_3_1, blu_3_2, blu_4_0, blu_4_1, blu_4_2]"
-
-### Parameters:
-How many players must be dead (%) in order to fail the mission.
+## Friendly Fire Warning
+Ain't nothing better than some good ol' blue on blue to spice up some engagements. But for whenever you need to know who just annihilated one of their own, this plugin will come in handy.
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `friendly_fire_timer_minutes` | How long it'll take for a friendly fire notification to appear, in minutes. | `friendly_fire_timer_minutes = 1;` |
+| `friendly_fire_count_AI` | Show notification when an AI wounds a player. | `friendly_fire_count_AI = false;` |
 
 ***
 
-## F3's Body Removal
-### Description:
-Removes the bodies of any dead AI units that fulfill certain criteria.
-### Settings:
-How long it'll take until the corpse is removed:
-
-    f_var_removeBodyDelay = 2
-
-How far do players have to be from it:
-
-    f_var_removeBodyDistance = 5
+## Group Markers
+Displays markers for player groups on the map.
 
 ***
 
-## Friendly Fire warning
-### Description:
-Ain't nothing better than some good ol' blue on blue to spice up some engagements. But for whenever you need to know who just annihilated one of their own, this Plugin will come in handy.
-### Settings:
-
-How long until the message is shown to the players:
-
-    friendly_fire_timer_minutes = 1;
-
-Account for AI units:
-
-    friendly_fire_count_AI = false
-
-***
-
-## Headless Client manager
-### Description:
-If any of you doesn't know what the Headless Client is, I suggest you start [by reading this page](https://community.bistudio.com/wiki/Arma_3_Headless_Client). Otherwise, this plugin will determine which entity will be tasked with running the relevant AI scripts.
-
-Uses many functions from the [Core Framework](http://forums.bistudio.com/showthread.php?176855-Core-Mission-Framework) in order to spawn editor-placed AI into the Headless Client.
-### Parameters:
-Enable Headless Client?
+## Headless Client
+If any of you doesn't know what a Headless Client is, I suggest you start by reading [this](https://community.bistudio.com/wiki/Arma_3:_Headless_Client). Otherwise, this plugin will determine which entity will be tasked with running the relevant AI scripts.
+#### Parameters
+| Parameter | Options | Description |
+| --- | --- | --- |
+| Enable Headless Client | - Disabled (Default)<br />- Enabled | Enable Headless Client. |
 
 ***
 
 ## Intros
-### Description:
 Some nice and simple pre-configured intro cutscenes that you can use in your mission.
-### Settings:
-"ESTABLISHING" will create a establishing shot type of scene on the character, "TEXT" will simply write on the screen the name of the nearest location and time, "CINEMA" will achieve a similar aesthetic but with a border effect and "CUSTOM", well, you're supposed to customize that one.
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `intro_cutscene` | - `"ESTABLISHING"`: Create an establishing shot type of scene on the character.<br />- `"TEXT"`: Shows the name of the nearest location and time on the screen.<br />- `"CINEMA"`: Same as `"TEXT"`, with a cinema style top and bottom border.<br />- `"NONE"`: Nothing. | `intro_cutscene = "TEXT";` |
 
 ***
 
 ## JIP Teleport
-### Description:
-This plugin will create a prompt to all players who Join in Progress, and upon pressing SPACE BAR, they will be teleported to his squad mates or whatever vehicle they happen to be in.
+Adds a scroll action that allows players who Join in Progress to teleport to their squad mates.
 
 ***
 
 ## Loading screen
-### Description:
-Draws a black screen with a loading message while the player's game loads.
-### Settings:
-How many frames need to be achieved:
-
-     _reqFPS = 20;
-
-How many seconds until the loading times out:
-
-     _timeout = 5;
+Draws a black screen with a loading message, while the player's game loads.
 
 ***
 
 ## Map Cover
-### Description:
-Covers the AO with a marker in order to emphasize its borders - just make sure you have a rectangular marker in your mission named "ao" in order to define it.
+Covers the area outside of operations with a marker, in order to emphasize its borders, denoted by a marker named "ao".
+
+***
+
+## Mission Conditions
+Sets the mission conditions such as weather and time.
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `missionCustomDate` | \[year, month, day, hours, minutes\] If not set, editor setting will be used. | `missionCustomDate = [1955, 11, 1, 0, 0];` |
+| `missionCustomWeather` | \[overcast, rain, lightnings, rainbow\] If not set, editor setting will be used. | `missionCustomWeather = [1, 1, 1, 0];` |
+| `missionCustomFog` | \[fogValue, fogDecay, fogBase\] If not set, editor setting will be used. | `missionCustomFog = [1, 0, 0];` |
+| `missionCustomWind` | \[windStr, gusts, waves\] If not set, editor setting will be used. | `missionCustomWind = [0.2, 0.5, 0.1];` |
+#### Parameters
+| Parameter | Options |
+| ---: | --- |
+| Time | 00:00, 01:00, 02:00, 03:00, 04:00, 05:00, 06:00, 07:00, 08:00, 09:00, 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, 16:00, 17:00, 18:00, 19:00, 20:00, 21:00, 22:00, 23:00<br />Dawn, Early morning, Morning, Noon (Default), Afternoon, Evening, Dusk, Night<br />Random, Custom |
+| Weather | Clear (Default), Overcast, Raining, Storm<br />Random, Mission Settings |
+| Fog | Clear (Default), Mist, Low/Thin, Low/Thick, Medium/Thin, Medium/Thick, High/Thin, High/Thick, Extreme<br />Random, Mission Settings |
+| Wind | None (Default), Light, Medium, Strong, Extreme<br />Random, Mission Settings |
 
 ***
 
 ## Mission maker tools
-### Description:
-Adds a few handy functions to the player when testing single player. Namely, Teleporting, opening the Virtual Arsenal, Initializing all AI units and stopping them from moving.
+Adds a few handy scroll actions to the player when testing in single player.
+- Arsenal (Vanilla/ACE)
+- Initialize/Stop AI units
+
+***
+
+## Multiplayer Garage
+Provides a multiplayer compatible arsenal garage.
+#### Function
+```
+BRM_FMK_MPGarage_fnc_open
+	0: Object/Array/String position - The position of the shown vehicles
+		Object - position and direction of object
+		Array - position and optional direction (direction: index 3)
+		String - position and direction of Marker
+
+	1: Bool allowExternal - False to disable load/save (optional, default: true)
+	2: Code spawnHandler - Custom code that is called when player presses OK (optional, default: spawns the selected vehicle near the position)
+		Params: [Array position, Number direction, String vehicleClass, String texture, Array animations, Array loadout]
+			position: Position that was passed to "Open", converted to Array position
+			direction: Direction that was passed to "Open", in position
+			vehicleClass: Class name of the selected vehicle
+			texture: Variant class name
+			animations: Array of animation sources and probability: ["AnimationSource1", 0, "animationSource2", 1]; Probability is 1 if selected, otherwise 0
+			loadout: Array of the selected pylon loadouts: [[pylonIndex, pylonPriority, pylonMagazineName, pylonTurret], ...]
+
+	3: String/Array/Code vehicleFilter - Filters the selectable vehicles (optional, default: "all")
+		String - predefined filters: "air", "plane", "heli", "land", "car", "tank", "static", "ship", "all". Invalid filter name results in no vehicles being allowed
+		Array - CfgVehicles type names. E.g. ["Motorcycle"], ["Tank", "StaticWeapon"], ["Plane", "Motorcycle"]
+		Code - called with params [Config vehicleClass]. Return true if vehicle is allowed.
+
+	4: Bool allowIncompatiblePylons - True to allow incompatible weapons on pylons. (optional, default: false)
+```
+
+#### Example
+```sqf
+// Garage 20 meters in-front of player, facing same direction as player
+[(player getRelPos [20, 0]) + [getDir player]] call BRM_FMK_MPGarage_fnc_open;
+```
+
+```sqf
+// Air-only garage on position/direction of helipad object, with no loading/saving.
+[helipad, false, nil, "air"] call BRM_FMK_MPGarage_fnc_open;
+```
+
+```sqf
+// Garage on marker "Garage", with custom vehicle spawn handler.
+["Garage", nil, {
+	params ["_position", "_direction", "_vehicleClass", "_texture", "_animations", "_loadout"];
+
+	systemChat format ["You selected a '%1'!", _vehicleClass];
+}, nil] call BRM_FMK_MPGarage_fnc_open;
+```
+
+***
+
+## Plank Building
+Allow players to place buildings and other objects.
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `plank_objects_side_a` | Objects, and min distance from object, that will serve as the construction anchors for side A | `plank_objects_side_a = [["constructionTruck", 30], ["constructionCar", 10]];` |
+| `plank_objects_side_b` | ... side B | `plank_objects_side_b = [["constructionTruckB", 30], ["constructionCarB", 10]];` |
+| `plank_objects_side_c` | ... side C | `plank_objects_side_c = [["constructionTruckC", 30], ["constructionCarC", 10]];` |
+| `PLANK_Player_Objects` | Number of objects that can be placed by other players. | `PLANK_Player_Objects = [1, 0, 10, 0, 15, 5, 0, 0];` |
+| `PLANK_Officer_Objects` | Number of objects that can be placed by Officer players. | `PLANK_Officer_Objects = [5, 3, 20, 5, 20, 10, 0, 5];` |
+| `PLANK_FTL_Objects` | Number of objects that can be placed by fire team leader players. | `PLANK_FTL_Objects = [3, 1, 20, 1, 15, 10, 0, 1];` |
+| `PLANK_SL_Objects` | Number of objects that can be placed by squad leader players. | `PLANK_SL_Objects = [5, 2, 20, 3, 15, 10, 0, 2];` |
+| `PLANK_Specialist_Objects` | Number of objects that can be placed by specialist players. | `PLANK_Specialist_Objects = [25, 15, 100, 25, 100, 50, 0, 25];` |
+| `PLANK_FMK_buildSpeed` | Build speed multiplier | `PLANK_FMK_buildSpeed = 1;` |
+| `plank_deploy_fortData` | Objects that can be placed, with configuration data for each object. | `plank_deploy_fortData = [["Small bunker", Land_BagBunker_Small_F", 3, 180, 360, {}, 20], ["Bunker", "Land_BagBunker_Large_F", 8, 180, 60, {}, 35], ["Wide Sandbag fence", "Land_BagFence_Long_F", 2, 0, 360, {}, 8], ["H-Barrier watch tower", "Land_HBarrierTower_F", 7, 180, 360, {}, 100], ["Short Sandbag fence", "Land_BagFence_Short_F", 2, 0, 360, {}, 4], ["Razor Wire", "Land_Razorwire_F", 4, 0, 360, {}, 10], ["Concrete wall long", "Land_CncWall4_F", 8, 0, 360, {}, 60], ["Bunker Tower", "Land_BagBunker_Tower_F", 7, 90, 360, {}, 60]];` |
+> [!NOTE]
+> Settings are located in the `framework/plugins/plank_building/functions/includes/settings.sqf` file.
 
 ***
 
 ## Prevent Reslot
-### Description:
 After a certain period of time, the server will lock players into their current slots, and will prevent any attempt to re-join as a different unit.
-### Settings:
-How much time players have to switch before being locked:
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `mission_preventreslot_timer` | Time, in seconds, players have until their current slot is locked. | `mission_preventreslot_timer = 5*60;` |
 
-     mission_preventreslot_timer = 10*60
+***
+
+## Radio Frequency
+Generates radio channels and frequencies based on what groups are active in the mission and setups players radio.
 
 ***
 
 ## Respawn System
-### Description:
 This simple respawn system manages player lives and whether or not a player should be able to respawn, integrated with the Spectator System.
-### Parameters:
-Amount of lives players will have.
-If players will be able to respawn at all.
-### Functions
-	NAME: BRM_RespawnSystem_callRespawn
-	AUTHOR(s):  Nife
-	DESCRIPTION:
-		Revives either a player who was previously dead, or any number of
-		units.
-	PARAMETERS:
-		0 - Who to revive - maybe either a STRING with a player's in-game name,
-		or the amount of players who will be revived.
-		1 - (OPTIONAL) How many lives they will get. If left blank
-		default parameter number will be used. (NUMBER)    
-	USAGE:
-		["Nife",2"] call BRM_RespawnSystem_callRespawn;    
-		[4] call BRM_RespawnSystem_callRespawn;    
-	RETURNS: Nothing.
+#### Parameters
+| Parameter | Options | Description |
+| --- | --- | --- |
+| Allow immediate respawning | - Disabled (Default)<br />- Enabled | Instant respawn. |
+| Player lives | - 1<br />- 3 (Default)<br />- 5<br />- 10 | Amount of lives players will have. |
+| Respawns per completed objective | - 0<br />- 3<br />- 5<br />- 10 (Default)<br />- Everyone | Amount of lives players will have. |
+
+***
+
+## Round System
+Manages rounds for TvT/COTvT missions.
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `round_prep_time_seconds` | How many seconds players will have to prepare themselves before the match begins. | `round_prep_time_seconds = 10;` |
+| `round_seconds_between` | Seconds in between rounds. | `round_seconds_between = 15;` |
+| `round_alerted_minutes` | What minutes will players be alerted of the remaining time in the round. | `round_alerted_minutes = [1, 5, 15, 30];` |
+| `round_side_a_victory_con` | The conditions for victory. These can be left alone, as it is also possible to win through other means - see below. | `round_side_a_victory_con = "(sideAcondition)";` |
+| `round_side_b_victory_con` | The conditions for victory. These can be left alone, as it is also possible to win through other means - see below. | `round_side_b_victory_con = "(sideBcondition)";` |
+| `round_side_c_victory_con` | The conditions for victory. These can be left alone, as it is also possible to win through other means - see below. | `round_side_c_victory_con = "(sideCcondition)";` |
+| `round_timeout_winner` | Whoever wins once the round time limit runs out. Valid are: - "SCORE", which will calculate the side with the fewer losses.<br />- SIDE, like `side_a_side` or `WEST`, will give the victory to the side.<br />- "DRAW" ends the round with no winners. | `round_timeout_winner = "SCORE";` |
+| `win_messages_a` | Fill these up with your victory messages. %1 refers to the winner's name. | `win_messages_a = ["%1 victory!", "%1 have won the round!"];` |
+| `win_messages_b` | Fill these up with your victory messages. %1 refers to the winner's name. | `win_messages_b = ["%1 victory!", "%1 have won the round!"];` |
+| `win_messages_c` | Fill these up with your victory messages. %1 refers to the winner's name. | `win_messages_c = ["%1 victory!", "%1 have won the round!"];` |
+| `draw_messages` | Same as above, except for a draw. | `draw_messages = ["The round has ended in a draw!", "Draw!", "Nobody wins!"];` |
+| `round_end_notification` | Round end notifications, can be either "HINT" or "NOTIFICATION". | `round_end_notification = "NOTIFICATION"` |;
+| `round_display_score` | Display each team's score after the round is over. | `round_display_score = true;` |
+| `round_setup_size` | Size of the setup zone for the players. | `round_setup_size = 10;` |
+| `respawn_markers_A` | Markers in which players will respawn. If more are supplied, a random one will be chosen FOR EACH PLAYER. | `respawn_markers_A = [format["respawn_%1", toLower(str(side_a_side))]];` |
+| `respawn_markers_B` | Markers in which players will respawn. If more are supplied, a random one will be chosen FOR EACH PLAYER. | `respawn_markers_B = [format["respawn_%1", toLower(str(side_b_side))]];` |
+| `respawn_markers_C` | Markers in which players will respawn. If more are supplied, a random one will be chosen FOR EACH PLAYER. | `respawn_markers_C = [format["respawn_%1", toLower(str(side_c_side))]];` |
+#### Parameters
+| Parameter | Options |
+| ---: | --- |
+| Amount of rounds needed to win | - 1<br />- 2<br />- 3 (Default)<br />- 4<br />- 5 |
+| Time limit per round | - 1 minute<br />- 5 minutes<br />- 15 minutes (Default)<br />- 30 minutes<br />- 1 hour<br />- No limit |
 
 ***
 
 ## Setup Zone
-### Description:
 Creates a perimeter around the players in TvT missions in which they cannot leave, removed only upon a certain time limit is reached or if the Commander Lock plugin is enabled, all sides are ready to start the mission.
-### Settings:
-How large is the setup area, in square meters:
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `setup_zone_area` | How large is the setup area, in square meters. | `setup_zone_area = 50;` |
 
-     setup_zone_area = 50;
-
-### Parameters:
-How long will the setup zone stay up for.
+#### Parameters
+| Parameter | Options | Description |
+| --- | --- | --- |
+| Setup Time | - 15 seconds (Default)<br />- 1 minute<br />- 3 minutes<br />- 5 minutes<br />- 10 minutes | How long will the setup zone stay up for. |
 
 ***
 
 ## Spawn AI
-
-### Description:
 Ever needed to spawn some AI in your mission without wanting to deal with DAC's limitations, but short of time to learn something new? Don't worry, the Framework has you covered. This plugin will handle AI spawning in an extremely flexible and simple manner, and in only a few minutes you'll have your enemies up and running.
-### Examples and parameters:
-The plugin utilizes only a single function, BRM_SpawnAI_fnc_infantry (although it does way more than just create infantry).
 
-	[WEST, "USARMY", 0, 2, 1, 0.5, "AWARE", "YELLOW", "PARADROP", ["B_Heli_Light_01_F"], true, ["point_2_1"], ["point_2_LZ"], ["point_2_2"], [200,100,50]] spawn BRM_SpawnAI_fnc_infantry;
+#### Function
+The plugin utilizes only a single function, BRM_FMK_SpawnAI_fnc_infantry (although it does way more than just create infantry).
+```sqf
+[WEST, "USARMY", 0, 2, 1, 0.5, "AWARE", "YELLOW", "PARADROP", ["B_Heli_Light_01_F"], true, ["point_2_1"], ["point_2_LZ"], ["point_2_2"], [200, 100, 50]] spawn BRM_FMK_SpawnAI_fnc_infantry;
+```
 
-	0 - Side of the units. (SIDE)
-	1 - Loadout. (STRING)
-	2 - Type of units (NUMBER): 0: Regular infantry, 1: Recon, 2: Snipers
-	3 - How many groups will be spawned. (NUMBER)
-	4 - The size of the groups. (NUMBER): 0: Duo, 1: Fire-team, 2: Squad, 3: Platoon
-	5 - Unit skill. (SCALAR)
-	6 - Behavior. (STRING)
-	7 - Combat mode. (STRING)
-	8 - Task. (STRING) "ATTACK" / "DEFEND" / "PATROL" / "PARADROP"
-	9 - Possible vehicles to be used. (ARRAY of VEHICLES) - This may be left empty.
-	10 - Whether the vehicle will return after dropping off the infantry.
-	11 - Possible starting points. (ARRAY of MARKERS)
-	12 - Possible LZ/drop-off points. (ARRAY of MARKERS) - This may be left empty.
-	13 - Possible end points. (ARRAY of MARKERS)
-	14 - Radius of spawn (ARRAY): [Start, LZ, End]
+| Parameter | Description | Type |
+| --- | --- | --- |
+| 0 | Side of the units. | SIDE |
+| 1 | Loadout. | STRING |
+| 2 | Type of units.<br />0: Regular infantry, 1: Recon, 2: Snipers | NUMBER |
+| 3 | How many groups will be spawned. | NUMBER |
+| 4 | The size of the groups.<br />0: Duo, 1: Fire-team, 2: Squad, 3: Platoon | NUMBER |
+| 5 | Unit skill. | SCALAR |
+| 6 | Behavior. | STRING |
+| 7 | Combat mode. | STRING |
+| 8 | Task.<br />"ATTACK", "DEFEND", "PATROL", "PARADROP". | STRING | 
+| 9 | PPossible vehicles to be used. This may be left empty. | ARRAY of VEHICLES |
+| 10 | Whether the vehicle will return after dropping off the infantry. | BOOLEAN |
+| 11 | Possible starting points. | ARRAY of MARKERS |
+| 12 | Possible LZ/drop-off points. This may be left empty. | ARRAY of MARKERS |
+| 13 | Possible end points. | ARRAY of MARKERS |
+| 14 | Radius of spawn: \[Start, LZ, End\] | ARRAY |
 
 ***
 
 ## Spawn Protection
-### Description:
 Nobody likes getting killed because of an accidental grenade or misfire right after the mission starts. This plugin creates a protection zone around each side's respawn point, protecting friendly units from any kind of damage.
-### Settings:
-How large is the spawn protection area, in square meters.
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `spawn_protection_area` | How large is the spawn protection area, in square meters. | `spawn_protection_area = 50; |
 
-     spawn_protection_area = 50;
-### Parameters:
-How long will the spawn protection stay up for.
+#### Parameters
+| Parameter | Options | Description |
+| --- | --- | --- |
+| Spawn protection duration | - Disabled<br />- 1 minute<br />- 15 minutes<br />- 30 minutes<br />- Infinite (Default) | How long will the spawn protection stay up for. |
 
 ***
 
 ## Sync Status
-### Description:
-Whenever a player disconnects or leaves the session for whatever reason, the server will memorize its mission relevant data, like location, AGM status, gear the player had with him and even what vehicle he was in - and then reassign them all upon him/her joining once again.
+Whenever a player disconnects or leaves the session for whatever reason, the server will memorize its mission relevant data, like location, ACE status, gear and even what vehicle they were in - and then reassign them all upon them joining again.
 
 ***
 
 ## Team Roster
-### Description:
 Creates a diary page with information about all members of your side, separated by group, colored by class and denoted by rank. Works with custom callsigns.
 
 ***
 
-## TFAR Compatibility
-### Description:
-Simple plugin that manages TFAR settings and runs a script that allows the AI to hear players talking to each other in Team Speak.
-### Settings:
-    tf_same_sw_frequencies_for_side = true;
-
-    tf_same_lr_frequencies_for_side = true;
-
-    tf_no_auto_long_range_radio = true;
-
-    TF_give_personal_radio_to_regular_soldier = false;
-
-    TF_give_microdagr_to_soldier = false;
-
-***
-
 ## Time Acceleration
-### Description:
 Creates a module that makes time go faster. Can also freeze time.
-### Parameters:
-How fast will time go?
+#### Parameters
+| Parameter | Options | Description |
+| --- | --- | --- |
+| Time acceleration | - 0x<br />- 1x (Default)<br />- 2x<br />- 5x<br />- 10x<br />- 100x | How fast will time go. |
 
 ***
 
 ## Time Limit
-### Description:
 After a certain time limit has passed in the mission, the main side in the mission will fail it.
-### Settings:
-At during which minutes should the script remind players of how much time is there left?
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `spawn_protection_area` | At which minutes the players should be notified of the time remaining. | `time_alerted_minutes = [120, 60, 15, 1];` |
 
-     time_alerted_minutes = [120, 60, 15, 1]
+#### Parameters
+| Parameter | Options | Description |
+| --- | --- | --- |
+| Time Limit | - No limit (Default)<br />- 3 hours<br />- 2 hours<br />- 1 hour<br />- 45 minutes<br />- 30 minutes<br />- 15 minutes<br />- 10 minutes<br />- 1 minute | Time the mission will last for. |
+| Time added per objective | - Disabled (Default)<br />- 5 minutes<br />- 15 minutes<br />- 30 minutes<br />- 1 hour | Time added to the limit, when an objective is completed. |
+
+***
+
+## Vanilla Spectator
+Enables compatibility with the vanilla spectator system.
+#### Settings
+| Setting | Description | Example |
+| ---: | --- | --- |
+| `vanillaspectator_whitelisted_sides` | sides that can be spectated | `vanillaspectator_whitelisted_sides = [];` |
+| `vanillaspectator_can_view_AI` | whether AI can be viewed by the spectator | `vanillaspectator_can_view_AI = true;` |
+| `vanillaspectator_free_camera_available` | whether free camera mode is available | `vanillaspectator_free_camera_available = true;` |
+| `vanillaspectator_third_person_available` | whether 3rd Person camera mode is available | `vanillaspectator_third_person_available = true;` |
+| `vanillaspectator_show_focus_available` | whether to show Focus Info stats widget | `vanillaspectator_show_focus_available = true;` |
+| `vanillaspectator_show_buttons` | whether or not to show camera buttons widget | `vanillaspectator_show_buttons = true;` |
+| `vanillaspectator_show_controls` | whether to show controls helper widget | `vanillaspectator_show_controls = true;` |
+| `vanillaspectator_show_header` | whether to show header widget | `vanillaspectator_show_header = true;` |
+| `vanillaspectator_show_entities` | whether to show entities / locations lists | `vanillaspectator_show_entities = true;` |
+
+***
