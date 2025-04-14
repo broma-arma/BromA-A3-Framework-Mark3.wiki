@@ -31,10 +31,8 @@ Manages some stuff about the spectator system.
 
 ## AI Spawner
 Spawn AI.
-#### Settings
-| Setting | Description |
-| ---: | --- |
-| TODO Setting | TODO Description |
+
+This is a large subject, so this plugin is detailed in further detail in its [own page](AI-Spawner).
 
 ***
 
@@ -271,6 +269,8 @@ BRM_FMK_MPGarage_fnc_open
 ## Plank Building
 Allow players to place buildings and other objects.
 #### Settings
+> [!NOTE]
+> Settings are located in the `framework/plugins/plank_building/functions/includes/settings.sqf` file.
 | Setting | Description | Example |
 | ---: | --- | --- |
 | `plank_objects_side_a` | Objects, and min distance from object, that will serve as the construction anchors for side A | `plank_objects_side_a = [["constructionTruck", 30], ["constructionCar", 10]];` |
@@ -283,8 +283,6 @@ Allow players to place buildings and other objects.
 | `PLANK_Specialist_Objects` | Number of objects that can be placed by specialist players. | `PLANK_Specialist_Objects = [25, 15, 100, 25, 100, 50, 0, 25];` |
 | `PLANK_FMK_buildSpeed` | Build speed multiplier | `PLANK_FMK_buildSpeed = 1;` |
 | `plank_deploy_fortData` | Objects that can be placed, with configuration data for each object. | `plank_deploy_fortData = [["Small bunker", Land_BagBunker_Small_F", 3, 180, 360, {}, 20], ["Bunker", "Land_BagBunker_Large_F", 8, 180, 60, {}, 35], ["Wide Sandbag fence", "Land_BagFence_Long_F", 2, 0, 360, {}, 8], ["H-Barrier watch tower", "Land_HBarrierTower_F", 7, 180, 360, {}, 100], ["Short Sandbag fence", "Land_BagFence_Short_F", 2, 0, 360, {}, 4], ["Razor Wire", "Land_Razorwire_F", 4, 0, 360, {}, 10], ["Concrete wall long", "Land_CncWall4_F", 8, 0, 360, {}, 60], ["Bunker Tower", "Land_BagBunker_Tower_F", 7, 90, 360, {}, 60]];` |
-> [!NOTE]
-> Settings are located in the `framework/plugins/plank_building/functions/includes/settings.sqf` file.
 
 ***
 
