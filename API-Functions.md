@@ -1,3 +1,4 @@
+<!-- This page was auto-generated, manual changes may be lost in the future. -->
 Sometimes in your missions, you'll want to do some scripting of your own, and that's okay. We've prepared some small functions to aid you in your endeavors.
 
 ### artillery
