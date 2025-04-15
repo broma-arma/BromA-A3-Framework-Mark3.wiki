@@ -271,6 +271,7 @@ Allow players to place buildings and other objects.
 #### Settings
 > [!NOTE]
 > Settings are located in the `framework/plugins/plank_building/functions/includes/settings.sqf` file.
+
 | Setting | Description | Example |
 | ---: | --- | --- |
 | `plank_objects_side_a` | Objects, and min distance from object, that will serve as the construction anchors for side A | `plank_objects_side_a = [["constructionTruck", 30], ["constructionCar", 10]];` |
